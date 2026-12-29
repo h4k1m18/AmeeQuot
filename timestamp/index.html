@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TimeStamp v1.11</title>
+<title>TimeStamp v1.13</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2f6f4f">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -116,6 +116,14 @@ body.home{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 .empty{text-align:center;padding:26px 12px}
 .act{display:flex;gap:8px}.act>*{flex:1;font-weight:700;font-size:14px;text-align:center}
 #selb{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--bd);padding:10px max(14px,calc(50% - 280px)) calc(10px + env(safe-area-inset-bottom,0px))}
+/* ikon butang */
+[data-ic]:not([data-ic=""])::before{content:"";display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-4px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+[data-ic=d]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10.5l5 5 5-5M5 20h14'/%3E%3C/svg%3E")}[data-ic=c]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v9M8.5 8.8L12 12.3l3.5-3.5M4.5 17l3.6 3.6L19.5 14'/%3E%3C/svg%3E")}[data-ic=i]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 8v.01'/%3E%3C/svg%3E")}
+[data-ic=s]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V4M7.5 8L12 3.5 16.5 8M5 13v7h14v-7'/%3E%3C/svg%3E")}[data-ic=p]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E")}
+#pgv #vbot [data-ic]{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:7px 2px}#vbot [data-ic]::before{width:21px;height:21px;margin:0}
+.gr em{position:absolute;left:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.72);border:1.5px solid #7fd13b;color:#9be85a;display:grid;place-items:center}.gr em[data-ic]::before{width:14px;height:14px;margin:0}
+#pgv #vsv[data-ic=c]{color:#a6ea6c;border-color:#7fd13b}
+#lgd{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--mut)}#lgd[data-ic]::before{width:15px;height:15px;margin:0}
 /* Pemapar album: leret, zoom */
 #pgv{position:fixed;inset:0;z-index:18;background:#000;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
 #vs{position:absolute;inset:0;overflow:hidden;touch-action:none}#vt{position:absolute;inset:0;will-change:transform}#vt.an{transition:transform .28s cubic-bezier(.2,0,0,1)}
@@ -191,12 +199,13 @@ addEventListener('pageshow',e=>{if(e.persisted)c.remove('ou','en','on')})})();
 </div>
 
 <div class="pg" id="pgg" hidden>
-<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><button class="x" id="selbtn">Pilih</button></div>
+<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><span style="flex:1"></span><button class="x" id="dlb" data-ic="d" hidden>Download</button><button class="x" id="selbtn">Pilih</button></div>
 <h1 class="ph">GALERI</h1>
 <div class="cf"><button type="button" id="gf" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span id="gft">Cari nama customer</span></button><button type="button" id="gfx" hidden aria-label="Papar semua customer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="fl one"><input type="search" id="gq" placeholder="Cari nota / lokasi" aria-label="Cari"></div>
+<div id="lgd" data-ic="d" hidden></div>
 <div id="gl"></div>
-<div id="selb" hidden><div class="note" id="seln" style="margin:0 0 8px;text-align:center"></div><div class="act"><button class="x g" id="ssh">KONGSI</button><button class="x" id="ssv">SIMPAN</button><button class="x del" id="sdl">PADAM</button></div></div>
+<div id="selb" hidden><div class="note" id="seln" style="margin:0 0 8px;text-align:center"></div><div class="act"><button class="x g" id="ssh">KONGSI</button><button class="x" id="ssv" data-ic="d">DOWNLOAD</button><button class="x del" id="sdl">PADAM</button></div></div>
 </div>
 
 <div id="pgv" hidden>
@@ -204,15 +213,15 @@ addEventListener('pageshow',e=>{if(e.persisted)c.remove('ou','en','on')})})();
 <div class="vb" id="vtop"><button class="x" data-back>&lsaquo; Kembali</button><div id="vcap"><b id="vname"></b><small id="vtm"></small></div><span class="chip" id="vn"></span></div>
 <button class="vq" id="vprev" aria-label="Gambar sebelum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="vq" id="vnext" aria-label="Gambar seterusnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 <div class="vb" id="vbot"><div id="vinf" hidden><dl id="vd"></dl><a class="bt" id="vmap" target="_blank" rel="noopener" style="margin-top:12px;text-align:center;font-weight:600">Buka di Google Maps</a></div>
-<div class="act"><button class="x" id="vi" aria-expanded="false">INFO</button><button class="x g" id="vsh">KONGSI</button><button class="x" id="vsv">SIMPAN</button><button class="x del" id="vdl">PADAM</button></div></div>
+<div class="act"><button class="x" id="vi" data-ic="i" aria-expanded="false">INFO</button><button class="x g" id="vsh" data-ic="s">KONGSI</button><button class="x" id="vsv" data-ic="d">DOWNLOAD</button><button class="x del" id="vdl" data-ic="p">PADAM</button></div></div>
 </div>
 
 <div class="pg" id="pgt" hidden>
-<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><span class="ver">v1.11</span></div>
+<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><span class="ver">v1.13</span></div>
 <h1 class="ph">TETAPAN</h1>
 <div class="card"><h2>Data pada gambar</h2><canvas id="pv" aria-label="Contoh cap pada gambar"></canvas><div class="note" style="text-align:center">Contoh. Tekan gambar untuk flip.</div><label class="l">Gaya bar</label><div class="seg" id="gaya" style="margin:0 0 6px;flex-wrap:wrap"><button data-v="hijau">Hijau</button><button data-v="glass">Glass</button><button data-v="hitam">Hitam</button><button data-v="putih">Putih</button><button data-v="tiada">Tanpa latar</button></div><div id="sws"></div></div>
 <div class="card"><h2>Masa Malaysia (GMT+8)</h2><div class="seg" id="tsrc"><button data-v="online">Online</button><button data-v="phone">Telefon</button></div><div class="note" id="tst"></div></div>
-<div class="card"><h2>Simpanan</h2><div id="sws2"></div><div class="note" id="stg"></div></div>
+<div class="card"><h2>Simpanan</h2><div class="note" id="stg"></div></div>
 <div class="note" style="text-align:center">Peta dan alamat &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--ac)">penyumbang OpenStreetMap</a></div>
 </div>
 
@@ -228,10 +237,10 @@ addEventListener('pageshow',e=>{if(e.persisted)c.remove('ou','en','on')})})();
 
 <script>
 {
-const $=i=>document.getElementById(i),VER='v1.11',KEY='ameemark1';
+const $=i=>document.getElementById(i),VER='v1.13',KEY='ameemark1';
 const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* ---------- tetapan ---------- */
-let S={cust:true,masa:true,lokasi:true,coord:true,peta:true,nota:true,logo:false,gaya:'hijau',frame:false,tsrc:'online',dl:!iOS,fcust:'',fnota:'',flok:'',cam:'environment'};
+let S={cust:true,masa:true,lokasi:true,coord:true,peta:true,nota:true,logo:false,gaya:'hijau',frame:false,tsrc:'online',fcust:'',fnota:'',flok:'',cam:'environment'};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let tt;const toast=(m,er)=>{const t=$('toast');t.textContent=m;t.className=er?'er':'';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,er?5000:2600)};
@@ -340,9 +349,11 @@ const tx1=async(mode,fn)=>{const t=(await db).transaction('foto',mode),q=fn(t.ob
 const getAll=()=>tx1('readonly',s=>s.getAll()).then(a=>a.sort((x,y)=>y.ts-x.ts)),get1=id=>tx1('readonly',s=>s.get(id));
 const fname=r=>['TimeStamp',(r.cust||'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,40),my(r.ts).kod].filter(Boolean).join('_')+'.jpg';
 function dl(r){const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=fname(r);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
-async function dlAll(L){for(const r of L){dl(r);await new Promise(k=>setTimeout(k,350))}toast(L.length+' gambar disimpan ke telefon')}
+/* tanda sudah di-download disimpan pada rekod gambar */
+const mark=async r=>{r.dl=Date.now();try{const x=await get1(r.id);if(x){x.dl=r.dl;await tx1('readwrite',s=>{s.put(x)})}}catch(e){}};
+async function dlAll(L){for(const r of L){dl(r);await mark(r);await new Promise(k=>setTimeout(k,350))}toast(L.length+' gambar disimpan dalam folder Download')}
 async function share(L){const files=L.map(r=>new File([r.blob],fname(r),{type:'image/jpeg'}));
-  if(!navigator.canShare||!navigator.canShare({files}))return toast('Telefon ini tak boleh kongsi terus. Tekan SIMPAN, kemudian hantar dari galeri telefon.',1);
+  if(!navigator.canShare||!navigator.canShare({files}))return toast('Telefon ini tak boleh kongsi terus. Tekan DOWNLOAD, kemudian hantar dari galeri telefon.',1);
   try{await navigator.share({files})}catch(e){if(e.name!=='AbortError')toast('Kongsi gagal. Cuba kurangkan bilangan gambar.',1)}}
 function twice(b,fn){const t=b.textContent;let k;const rs=()=>{clearTimeout(k);b.classList.remove('on');b.textContent=t};b.onclick=()=>{if(b.classList.contains('on')){rs();fn()}else{b.classList.add('on');b.textContent='TEKAN LAGI';k=setTimeout(rs,4000)}};return rs}
 
@@ -381,7 +392,7 @@ async function shoot(src,w,h){
     const t=document.createElement('canvas'),k=360/Math.min(w,h);t.width=w*k;t.height=h*k;t.getContext('2d').drawImage(c,0,0,t.width,t.height);
     const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:d.ts,cust:d.cust,nota:d.nota,addr:d.addr,lat:d.pos?.lat??null,lng:d.pos?.lng??null,acc:d.pos?.acc??null,w,h,blob:await blobOf(c,.92),th:await blobOf(t,.8)};
     let ok=true;try{await tx1('readwrite',s=>{s.put(r)})}catch(e){ok=false}
-    if(S.dl||!ok)dl(r);
+    if(!ok)dl(r);
     if(!ok)toast('Galeri app penuh atau disekat. Gambar dihantar ke folder Download.',1);
     else if(d.pg===2)toast(d.cust||d.nota?'Disimpan (muka nota)':'Disimpan, tetapi nama dan nota kosong',!(d.cust||d.nota));
     else if((S.lokasi||S.coord)&&!d.pos&&!(S.flok&&!S.coord))toast('Disimpan, tetapi GPS belum dapat',1);
@@ -421,16 +432,18 @@ $('cq').oninput=clist;$('cq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault
 $('cs').onclick=e=>{if(e.target===$('cs'))history.back()};
 const shown=()=>{const f=fc,q=$('gq').value.trim().toLowerCase();return G.filter(r=>(f==='*'||r.cust===f.slice(1))&&(!q||[r.cust,r.nota,r.addr,my(r.ts).tkh].join(' ').toLowerCase().includes(q)))};
 const grp=L=>{const M=new Map();for(const r of L){const k=r.cust+'\n'+my(r.ts).tkh;M.has(k)?M.get(k).push(r):M.set(k,[r])}return M};
-function draw(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const L=shown(),B=$('gl');B.textContent='';
+function draw(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const L=shown(),B=$('gl'),nd=L.filter(r=>!r.dl).length;$('lgd').hidden=!L.length;$('lgd').textContent=nd?nd+' daripada '+L.length+' gambar belum di-download':'Semua gambar sudah di-download';B.textContent='';
   if(!L.length){const d=document.createElement('div');d.className='card empty';d.style.marginTop='14px';d.textContent=G.length?'Tiada gambar sepadan.':'Belum ada gambar.';if(!G.length){const b=document.createElement('button');b.className='p';b.style.marginTop='14px';b.textContent='AMBIL GAMBAR';b.onclick=()=>go('kamera');d.append(b)}B.append(d)}
   const M=grp(L);
   for(const[k,a]of M){const[c,t]=k.split('\n'),h=document.createElement('div');h.className='gh';h.textContent=c||'Tanpa nama';const s=document.createElement('span');s.textContent=t;h.append(s);const g=document.createElement('div');g.className='gr';
-    for(const r of a){const b=document.createElement('button'),i=new Image();b.dataset.id=r.id;i.loading='lazy';i.src=URL.createObjectURL(r.th);urls.push(i.src);i.alt=(r.cust||'Gambar')+' '+my(r.ts).jam;b.append(i);if(sel){b.classList.toggle('on',sel.has(r.id));b.setAttribute('aria-pressed',sel.has(r.id))}
+    for(const r of a){const b=document.createElement('button'),i=new Image();b.dataset.id=r.id;i.loading='lazy';i.src=URL.createObjectURL(r.th);urls.push(i.src);i.alt=(r.cust||'Gambar')+' '+my(r.ts).jam;b.append(i);if(r.dl){const m=document.createElement('em');m.dataset.ic='c';b.append(m);i.alt+=', sudah di-download'}if(sel){b.classList.toggle('on',sel.has(r.id));b.setAttribute('aria-pressed',sel.has(r.id))}
       b.onclick=()=>{if(!sel)return go('gambar-'+r.id);sel.has(r.id)?sel.delete(r.id):sel.add(r.id);b.classList.toggle('on',sel.has(r.id));b.setAttribute('aria-pressed',sel.has(r.id));bar()};g.append(b)}B.append(h,g)}bar()}
-function bar(){const on=fc!=='*';$('gf').classList.toggle('on',on);$('gft').textContent=on?fc.slice(1)||'Tanpa nama':'Cari nama customer';$('gfx').hidden=!on;$('selb').hidden=!sel;$('selbtn').textContent=sel?'Batal':'Pilih';$('selbtn').hidden=!G.length;$('pgg').style.paddingBottom=sel?'100px':'';if(sel){$('seln').textContent=sel.size+' gambar dipilih';for(const i of['ssh','ssv','sdl'])$(i).disabled=!sel.size}}
+function bar(){const on=fc!=='*';$('gf').classList.toggle('on',on);$('gft').textContent=on?fc.slice(1)||'Tanpa nama':'Cari nama customer';$('gfx').hidden=!on;$('selb').hidden=!sel;$('selbtn').textContent=sel?'Batal':'Pilih';$('selbtn').hidden=$('dlb').hidden=!G.length;{const L=sel?shown():[],all=sel&&L.length&&sel.size===L.length;$('dlb').textContent=!sel?'Download':all?'Nyahpilih':'Pilih semua';$('dlb').dataset.ic=sel?'':'d'}$('ssv').textContent=sel&&sel.size?'DOWNLOAD ('+sel.size+')':'DOWNLOAD';$('pgg').style.paddingBottom=sel?'100px':'';if(sel){$('seln').textContent=sel.size+' gambar dipilih';for(const i of['ssh','ssv','sdl'])$(i).disabled=!sel.size}}
 const picked=()=>G.filter(r=>sel.has(r.id));
 $('gq').oninput=()=>{if(sel)sel.clear();draw()};$('selbtn').onclick=()=>{sel=sel?null:new Set();draw()};
-$('ssh').onclick=()=>share(picked());$('ssv').onclick=()=>dlAll(picked());
+$('ssh').onclick=()=>share(picked());$('ssv').onclick=async()=>{const L=picked();sel=null;draw();await dlAll(L);if(cur==='pgg')draw()};
+/* Download: masuk mod pilih; dalam mod pilih butang ini pilih semua */
+$('dlb').onclick=()=>{if(!sel){sel=new Set();toast('Tekan gambar yang mahu di-download')}else{const L=shown();sel=sel.size===L.length?new Set():new Set(L.map(r=>r.id))}draw()};
 twice($('sdl'),async()=>{const ids=[...sel];try{await tx1('readwrite',s=>{ids.forEach(i=>s.delete(i))});toast(ids.length+' gambar dipadam')}catch(e){toast('Gagal padam',1)}sel=null;gal();last()});
 /* ---------- pemapar album (leret kiri/kanan, zoom) ---------- */
 let V=null,A=[],vi=0,vz=1,vx=0,vy=0,vsl=new Map();
@@ -449,7 +462,8 @@ function vgo(n,an){const old=vimg();n=Math.max(0,Math.min(A.length-1,n));if(old&
   vpos(0,an);if(!an)vzoom();const h='#gambar-'+V.id;if(location.hash!==h)history.replaceState(history.state,'',h);
   const m=my(V.ts);$('vname').textContent=V.cust||'Tanpa nama';$('vtm').textContent=m.tkh.replace(/^.*, */,'')+', '+m.jam;$('vn').textContent=(n+1)+' / '+A.length;$('vprev').hidden=n===0;$('vnext').hidden=n===A.length-1;vimg().alt=(V.cust||'Gambar')+' '+m.jam;
   if($('vdl').classList.contains('on'))vrs();vdet()}
-function vdet(){const t=my(V.ts),D=[['Customer',V.cust],['Masa',t.jam+', '+t.tkh],['Lokasi',V.addr],['Coordinate',V.lat===null?'':cstr(V)],['Nota',V.nota],['Saiz',V.w+' × '+V.h+', '+(V.blob.size/1048576).toFixed(1)+' MB']].filter(x=>x[1]);
+const vmark=()=>{$('vsv').dataset.ic=V.dl?'c':'d';$('vsv').setAttribute('aria-label',V.dl?'Download, sudah pernah di-download':'Download')};
+function vdet(){vmark();const t=my(V.ts),D=[['Customer',V.cust],['Masa',t.jam+', '+t.tkh],['Lokasi',V.addr],['Coordinate',V.lat===null?'':cstr(V)],['Nota',V.nota],['Saiz',V.w+' × '+V.h+', '+(V.blob.size/1048576).toFixed(1)+' MB']].filter(x=>x[1]);
   $('vd').replaceChildren(...D.flatMap(([a,b])=>{const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;return[x,y]}));
   $('vmap').hidden=V.lat===null;$('vmap').href=`https://www.google.com/maps/search/?api=1&query=${V.lat},${V.lng}`}
 function vinfo(on){$('vinf').hidden=!on;$('vi').setAttribute('aria-expanded',on)}
@@ -475,13 +489,13 @@ const up=e=>{if(!P.delete(e.pointerId))return;
   m=''};
 B.addEventListener('pointerup',up);B.addEventListener('pointercancel',up);
 B.addEventListener('wheel',e=>{e.preventDefault();const c=vz,x=e.clientX-B.clientWidth/2,y=e.clientY-B.clientHeight/2;vz=Math.min(5,Math.max(1,vz*(e.deltaY<0?1.2:1/1.2)));vx=x-(x-vx)*vz/c;vy=y-(y-vy)*vz/c;vfit();vzoom()},{passive:false})}
-$('vsh').onclick=()=>share([V]);$('vsv').onclick=()=>dlAll([V]);
+$('vsh').onclick=()=>share([V]);$('vsv').onclick=async()=>{await dlAll([V]);if(cur==='pgv')vmark()};
 const vrs=twice($('vdl'),async()=>{try{await tx1('readwrite',s=>{s.delete(V.id)});toast('Gambar dipadam');last();const k=vi;A=A.filter((r,i)=>i!==k);G=G.filter(r=>r.id!==V.id);if(!A.length)return back();vclr();vgo(Math.min(k,A.length-1),false)}catch(e){toast('Gagal padam',1)}});
 
 /* ---------- halaman tetapan ---------- */
-const SW=[['cust','Nama customer',''],['masa','Masa','Jam, hari dan tarikh Malaysia'],['lokasi','Lokasi','Alamat dari GPS, perlu internet'],['coord','Coordinate','Latitud dan longitud'],['peta','Peta kecil','Peta dengan pin, perlu internet'],['nota','Nota',''],['logo','Logo AmeeKitchen','Di kanan jam'],['frame','Cinematic frame','Saiz gambar, GPS, bateri dan jam']],SW2=[['dl','Salin ke folder Download','Selain galeri app, setiap gambar disalin ke telefon']];
+const SW=[['cust','Nama customer',''],['masa','Masa','Jam, hari dan tarikh Malaysia'],['lokasi','Lokasi','Alamat dari GPS, perlu internet'],['coord','Coordinate','Latitud dan longitud'],['peta','Peta kecil','Peta dengan pin, perlu internet'],['nota','Nota',''],['logo','Logo AmeeKitchen','Di kanan jam'],['frame','Cinematic frame','Saiz gambar, GPS, bateri dan jam']];
 const mk=([k,a,b])=>{const l=document.createElement('label');l.className='sw';l.innerHTML=`<span><b>${a}</b>${b?`<small>${b}</small>`:''}</span><input type="checkbox" role="switch" id="sw-${k}"><i aria-hidden="true"></i>`;const i=l.querySelector('input');i.checked=S[k];i.onchange=()=>{S[k]=i.checked;save();chips();pv()};return l};
-$('sws').append(...SW.map(mk));$('sws2').append(...SW2.map(mk));
+$('sws').append(...SW.map(mk));
 const demoMap=(()=>{const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.fillStyle='#eceae2';g.fillRect(0,0,200,200);g.fillStyle='#cfe5c6';g.fillRect(118,0,82,70);g.strokeStyle='#fff';g.lineWidth=16;g.beginPath();g.moveTo(0,130);g.lineTo(200,85);g.moveTo(75,0);g.lineTo(100,200);g.stroke();g.fillStyle='#d8d2c6';for(const[x,y]of[[12,20],[12,65],[115,140],[155,130],[20,155]])g.fillRect(x,y,32,26);return c})();
 const bgI=new Image();bgI.onload=()=>pv();bgI.src=getComputedStyle(document.documentElement).getPropertyValue('--bgurl').trim().replace(/^url\(["']?|["']?\)$/g,'');
 $('pv').onclick=()=>{pg=3-pg;pv()};
@@ -490,7 +504,7 @@ function pv(){const c=$('pv');if($('pgt').hidden)return;const W=c.width=900,H=c.
 $('tsrc').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.tsrc=v;save();seg();sync();chips();pv()};
 const seg=()=>{for(const[i,v]of[['tsrc',S.tsrc],['gaya',S.gaya]])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
 $('gaya').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.gaya=v;save();seg();pv()};
-async function stg(){try{const a=await getAll();$('stg').textContent=a.length+' gambar, '+(a.reduce((s,r)=>s+r.blob.size+r.th.size,0)/1048576).toFixed(1)+' MB dalam galeri app. Galeri ini hilang jika data browser atau app dipadam.'}catch(e){$('stg').textContent='Galeri app disekat oleh browser.'}}
+async function stg(){try{const a=await getAll();$('stg').textContent=a.length+' gambar, '+(a.reduce((s,r)=>s+r.blob.size+r.th.size,0)/1048576).toFixed(1)+' MB dalam galeri app. Gambar tidak disalin sendiri ke telefon. Dalam Galeri, tekan Download untuk simpan gambar yang perlu. Galeri app hilang jika data browser atau app dipadam.'}catch(e){$('stg').textContent='Galeri app disekat oleh browser.'}}
 
 /* ---------- navigasi (butang back telefon berfungsi) ---------- */
 const PG={kamera:'pgk',galeri:'pgg',tetapan:'pgt'};let cur='',cur0='';
