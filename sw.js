@@ -1,5 +1,5 @@
 // AmeeQuot service worker: internet dulu, salinan simpanan bila offline
-const CACHE='ameequot-v6.42';
+const CACHE='ameequot-v6.43';
 const FILES=["./", "./index.html", "./manifest.webmanifest", "./icon-48.png", "./icon-72.png", "./icon-96.png", "./icon-128.png", "./icon-144.png", "./icon-192.png", "./icon-256.png", "./icon-384.png", "./icon-512.png", "./maskable-192.png", "./maskable-512.png", "./apple-touch-icon.png", "./timestamp/"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ameequot-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

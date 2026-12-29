@@ -172,6 +172,17 @@ body{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 #rev{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 }
 </style>
+<style>
+/* Splash APK (hanya bila dibuka dari APK dengan ?s=1): logo membesar dan kabur sambil menu muncul */
+html.sp,html.sp body{background:#000!important}
+html.sp body{visibility:hidden}
+#sp{position:fixed;inset:0;z-index:99;visibility:visible;pointer-events:none;overflow:hidden}
+#sp i{position:absolute;inset:0;background:#000}
+#sp img{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;will-change:transform,opacity,filter}
+@media print{#sp{display:none!important}}
+</style>
+<script>(function(){try{if(/[?&]s=1(&|$)/.test(location.search)){document.documentElement.classList.add("sp");history.replaceState(history.state,"",location.pathname+location.hash);
+window.spEnd=function(){document.documentElement.classList.remove("sp");var e=document.getElementById("sp");if(e)e.remove()};setTimeout(window.spEnd,4000)}}catch(e){document.documentElement.classList.remove("sp")}})()</script>
 </head>
 <body>
 <div id="bgimg" class="home"></div>
@@ -631,7 +642,7 @@ $("sndgo").onclick=function(){if(CU==="rm")return;var dst=$("snddst").value;if(!
 var pt=dst.split(":"),o=(pt[0]==="i"?S.items:S.acc)[+pt[1]];if(!o){$("sndmsg").textContent="Sasaran tidak ditemui.";return}o[pt[2]]=fn(v/12);save();$("sndmsg").textContent="Dihantar: "+fn(v)+" inci (= "+fn(v/12)+" ft) ke "+$("snddst").options[$("snddst").selectedIndex].text+"."};
 CU=S.cu||"in";$("cunit").value=CU;$("cunit").onchange=function(){CU=this.value;S.cu=CU;save();$("sndmsg").textContent=CU==="rm"?"Pilih unit mm, cm, inci, ft atau m untuk menghantar ukuran ke Kiraan quotation.":"";showCalc()};
 renderMem();showCalc()}
-var APP_VER="v6.42";
+var APP_VER="v6.43";
 function pupdTxt(){var u=S.pupd,el=$("pupd");if(!el)return;if(!u||!u.t){el.innerHTML="Kemas kini harga terakhir: <b>Belum direkod</b>";return}
 var d=new Date(u.t),z=function(n){return("0"+n).slice(-2)};
 el.innerHTML="Kemas kini harga terakhir: <b>"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+", "+z(d.getHours())+":"+z(d.getMinutes())+"</b> ("+(u.m==="import"?"Import":u.m==="carta"?"Carta harga 30.11.2026":"Manual")+")"}
@@ -850,6 +861,23 @@ if(cur<1&&depth()>0)showPg(0);
 sync()});
 var mo=new MutationObserver(sync);["pg0","pg1","pg2","pg3","pg4","rev","wz"].forEach(function(id){mo.observe($(id),{attributes:true,attributeFilter:["hidden"]})});
 sync()})();
+</script>
+<script>
+/* Splash APK: sambung logo dari skrin pembuka, kemudian logo membesar + kabur dan menu muncul */
+(function(){var H=document.documentElement;if(!H.classList.contains("sp"))return;
+try{var o=document.createElement("div"),b=document.createElement("i"),m=new Image(),p=$("pg0");
+m.alt="";m.src=p.querySelector("img.logo").src;o.id="sp";o.setAttribute("aria-hidden","true");o.appendChild(b);o.appendChild(m);
+var go=function(){document.body.appendChild(o);
+/* tunggu skrin pembuka Android hilang di atas gambar yang sama */
+requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){
+H.classList.remove("sp");
+if(!o.animate){spEnd();return}
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,E="cubic-bezier(.3,0,.2,1)";
+b.animate([{opacity:1},{opacity:0}],{duration:600,easing:"ease-out",fill:"forwards"});
+var a=m.animate(calm?[{opacity:1},{opacity:0}]:[{transform:"scale(1)",filter:"blur(0px)",opacity:1},{opacity:.75,offset:.4},{transform:"scale(1.6)",filter:"blur(16px)",opacity:0}],{duration:600,easing:E,fill:"forwards"});
+if(!calm)p.animate([{transform:"scale(.95)",opacity:0},{transform:"none",opacity:1}],{duration:600,easing:"cubic-bezier(.2,0,0,1)"});
+a.onfinish=spEnd},120)})})};
+(m.decode?m.decode():Promise.resolve()).then(go,go)}catch(e){spEnd()}})();
 </script>
 </body>
 </html>
