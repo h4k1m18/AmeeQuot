@@ -3,7 +3,7 @@
   <color name="hitam">#000000</color>
   <color name="bar_cerah">#ffffff</color>
   <color name="bar_gelap">#222220</color>
-  <color name="latar">#f6f5f2</color>
+  <color name="latar">#000000</color>
   <color name="hijau">#2f6f4f</color>
   <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://h4k1m18.github.io\"}}]</string>
 </resources>
