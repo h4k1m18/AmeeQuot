@@ -12,7 +12,7 @@ import com.google.androidbrowserhelper.trusted.LauncherActivity;
 
 /** Tunjuk logo AmeeKitchen sekejap, kemudian buka app dalam fullscreen penuh. */
 public class MainActivity extends LauncherActivity {
-  // Jumlah 1 saat: logo masuk 0.4s di sini, kemudian Chrome pudarkan 0.6s (lihat manifest)
+  // Jumlah 1 saat: logo masuk 0.4s di sini, kemudian laman app buat kesan keluar 0.6s (?s=1)
   private static final long SPLASH_MS = 400;
   private static final long LOGO_MS = 350;
   private static final int SHORT_EDGES = 1; // guna juga kawasan lubang kamera
