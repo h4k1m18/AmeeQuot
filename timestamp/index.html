@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TimeStamp v1.7</title>
+<title>TimeStamp v1.8</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f6f4f">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -113,8 +113,25 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;f
 #sh h2{margin:0;font-size:18px}
 #toast{position:fixed;left:12px;right:12px;top:calc(62px + env(safe-area-inset-top,0px));z-index:40;margin:auto;width:fit-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1f4d37;color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 4px 18px rgba(0,0,0,.35)}#toast.er{background:#a13125}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}}
+.ghb,.ghw{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.ghb{z-index:-1;background:linear-gradient(var(--ov),var(--ov)),var(--bgurl) center/cover no-repeat}
+.ghb.ghh{background:linear-gradient(var(--ovg),var(--ovg)),var(--bgurl) center/cover no-repeat}.ghb.ghk{background:#101512}
+.ghw{z-index:11;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 0}
+/* Dari/ke AmeeQuot: latar kekal, isi fade satu-satu (setiap butang sendiri supaya blur kaca tidak berkelip) */
+html.en #aq,html.en .hero,html.en .gm .gl,html.en #pg0 .foot{opacity:0}
+html.en.on #aq,html.en.on .hero,html.en.on .gm .gl,html.en.on #pg0 .foot{animation:en .36s cubic-bezier(.2,0,0,1) both}
+html.en.on .gm .gl{animation-delay:.04s}html.en.on .gm .gl:nth-child(2){animation-delay:.08s}html.en.on .gm .gl:nth-child(3){animation-delay:.11s}html.en.on #pg0 .foot{animation-delay:.14s}
+@keyframes en{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html.ou #aq,html.ou .hero,html.ou .gm .gl,html.ou #pg0 .foot{opacity:0;transition:opacity .16s ease-out}
 </style>
+<script>
+/* masuk dari menu AmeeQuot */
+(()=>{const h=document.documentElement,c=h.classList;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const on=()=>{c.add('on');setTimeout(()=>c.remove('en','on'),900)};
+if(document.prerendering){c.add('en');document.addEventListener('prerenderingchange',on,{once:true})}
+else{let a=0;try{a=sessionStorage.getItem('aq_away')&&(performance.getEntriesByType('navigation')[0]||{}).type==='navigate'&&!location.hash}catch(e){}if(a){c.add('en');on()}}
+addEventListener('pageshow',e=>{if(e.persisted)c.remove('ou','en','on')})})();
+</script>
 </head>
 <body class="home">
 <div id="bgimg"></div>
@@ -156,7 +173,7 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;f
 </div>
 
 <div class="pg" id="pgt" hidden>
-<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><span class="ver">v1.7</span></div>
+<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><span class="ver">v1.8</span></div>
 <h1 class="ph">TETAPAN</h1>
 <div class="card"><h2>Data pada gambar</h2><canvas id="pv" aria-label="Contoh cap pada gambar"></canvas><div class="note" style="text-align:center">Contoh. Tekan gambar untuk flip.</div><label class="l">Gaya bar</label><div class="seg" id="gaya" style="margin:0 0 6px;flex-wrap:wrap"><button data-v="hijau">Hijau</button><button data-v="glass">Glass</button><button data-v="hitam">Hitam</button><button data-v="putih">Putih</button><button data-v="tiada">Tanpa latar</button></div><div id="sws"></div></div>
 <div class="card"><h2>Masa Malaysia (GMT+8)</h2><div class="seg" id="tsrc"><button data-v="online">Online</button><button data-v="phone">Telefon</button></div><div class="note" id="tst"></div></div>
@@ -174,7 +191,7 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;f
 
 <script>
 {
-const $=i=>document.getElementById(i),VER='v1.7',KEY='ameemark1';
+const $=i=>document.getElementById(i),VER='v1.8',KEY='ameemark1';
 const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* ---------- tetapan ---------- */
 let S={cust:true,masa:true,lokasi:true,coord:true,peta:true,nota:true,logo:false,gaya:'hijau',frame:false,tsrc:'online',dl:!iOS,fcust:'',fnota:'',flok:'',cam:'environment'};
@@ -393,14 +410,29 @@ async function stg(){try{const a=await getAll();$('stg').textContent=a.length+' 
 const PG={kamera:'pgk',galeri:'pgg',tetapan:'pgt'};let cur='';
 function go(p){history.pushState({d:(history.state?.d||0)+1},'','#'+p);show()}
 function back(){if(history.state?.d>0)history.back();else{history.replaceState({d:0},'','#');show()}}
-function show(){const h=location.hash.slice(1),im=h.startsWith('gambar-'),id=im?'pgv':PG[h]||'pg0';$('sh').hidden=true;
+/* fade antara menu TimeStamp dan Kamera / Galeri / Tetapan */
+let gh=[];const ghEnd=()=>{gh.forEach(x=>x.remove());gh=[]};
+function show(){const was=cur,D=document.documentElement.classList;ghEnd();
+  if(!was||!document.body.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return show0();
+  const O={duration:360,easing:'ease-out',fill:'forwards'},mk=c=>{const d=document.createElement('div');d.className=c;d.inert=true;d.setAttribute('aria-hidden','true');gh.push(d);return d};
+  let bg,w;if(was==='pg0'){bg=mk('ghb ghh');w=mk('ghw');w.appendChild($('pg0').cloneNode(true)).style.marginTop=-scrollY+'px'}
+  show0();if(cur===was||was!=='pg0'&&cur!=='pg0')return ghEnd();
+  if(cur==='pg0'){bg=mk('ghb'+(was==='pgk'?' ghk':''));D.remove('en','on');void document.body.offsetWidth;D.add('en','on');clearTimeout(show.t);show.t=setTimeout(()=>D.remove('en','on'),900)}
+  else{D.remove('en','on');const q=$(cur),k=cur==='pgk';
+    q.animate([{opacity:0},{opacity:1}],{duration:280,delay:110,easing:'ease-out',fill:'backwards'});
+    if(!k)for(const x of q.children)if(getComputedStyle(x).position!=='fixed')x.animate([{transform:'translateY(18px)'},{transform:'none'}],{duration:340,delay:110,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'});
+    /* setiap butang kaca dipudarkan sendiri supaya blur tidak berkelip */
+    document.body.append(w);w.querySelectorAll('#aq,.hero,.gl,.foot').forEach(x=>x.animate([{opacity:1},{opacity:0}],{...O,duration:170}))}
+  document.body.append(bg);const mine=gh;bg.animate([{opacity:1},{opacity:0}],O).onfinish=()=>{if(gh===mine)ghEnd()}}
+function show0(){const h=location.hash.slice(1),im=h.startsWith('gambar-'),id=im?'pgv':PG[h]||'pg0';$('sh').hidden=true;
   for(const i of['pg0','pgk','pgg','pgv','pgt'])$(i).hidden=i!==id;document.body.classList.toggle('home',id==='pg0');scrollTo(0,0);
   if(id==='pgk'){if(cur!=='pgk'){info();pg=1;startCam();try{screen.orientation.lock('any').catch(()=>{})}catch(e){}}gps(true);sync();chips();last();navigator.storage?.persist?.().catch(()=>{})}else if(cur==='pgk'){stopCam();gps(false);try{screen.orientation.unlock()}catch(e){}}
   if(id==='pgg'){if(cur!=='pgg'&&cur!=='pgv')sel=null;gal()}if(im)view(h.slice(7));if(id==='pgt'){pg=1;seg();sync();chips();pv();stg()}cur=id}
 addEventListener('popstate',show);
 /* bila dibuka dari menu SITEVISIT dalam AmeeQuot */
 $('aq').hidden=!/\/timestamp\/(index\.html)?$/i.test(location.pathname);
-$('aq').onclick=()=>{const up=new URL('../',location.href).href;if(document.referrer.split(/[?#]/)[0].replace(/index\.html$/,'')===up&&!(history.state?.d>0)&&history.length>1)history.back();else location.replace(up)};
+const keAq=()=>{const up=new URL('../',location.href).href;if(document.referrer.split(/[?#]/)[0].replace(/index\.html$/,'')===up&&!(history.state?.d>0)&&history.length>1)history.back();else location.replace(up)};
+$('aq').onclick=()=>{const c=document.documentElement.classList;if(c.contains('ou'))return;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return keAq();c.remove('en','on');c.add('ou');setTimeout(keAq,170);setTimeout(()=>c.remove('ou'),6000)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-back]');if(b)b.dataset.go?go(b.dataset.go):back()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(cur==='pgk'){stopCam();gps(false)}}else{sync();if(cur==='pgk'){startCam();gps(true)}}});
 setInterval(()=>{if(cur==='pgk')lay();else if(cur==='pgt')pv()},500);
