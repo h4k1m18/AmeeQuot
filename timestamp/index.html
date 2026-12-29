@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TimeStamp v1.3</title>
+<title>TimeStamp v1.5</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f6f4f">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -20,7 +20,6 @@
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(40px + env(safe-area-inset-bottom,0px))}
 .pg{max-width:560px;margin:0 auto}
 #bgimg{position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--ov),var(--ov)),var(--bgurl) center/cover no-repeat}
-.home #bgimg{background:linear-gradient(var(--ov2),var(--ov2)),var(--bgurl) center/cover no-repeat}
 body.home::after{content:"";position:fixed;inset:6px;border:2px solid #fff;border-radius:14px;pointer-events:none;z-index:15}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;padding:11px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
@@ -35,12 +34,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .logo{width:140px;height:140px;display:block;margin:0 auto 12px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 .hero h1{font-size:38px;font-weight:800;letter-spacing:.5px;margin:0;text-shadow:0 1px 10px var(--bg),0 0 3px var(--bg)}
 .tag{font-size:14px;margin-top:4px;text-shadow:0 1px 8px var(--bg),0 0 3px var(--bg)}
-.panel{background:var(--cardov);border:1px solid var(--bd);border-radius:18px;padding:12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.menu2{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:14px}
-.menu2:last-child{margin-bottom:0}.menu2 b{letter-spacing:.4px;font-size:15px}
-.menu2 small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
-.menu2 svg{width:30px;height:30px;flex:none;stroke:var(--ac)}
-.foot{text-align:center;font-size:12px;margin-top:18px;text-shadow:0 1px 6px var(--bg),0 0 3px var(--bg)}
 .navrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .ver{font-size:13px;font-weight:700;opacity:.7;letter-spacing:1px}
 .ph{text-align:center;margin:8px 0 14px;font-size:24px}
@@ -62,15 +55,34 @@ select option{background:var(--card);color:var(--tx)}
 .seg{display:flex;gap:8px;margin-top:10px}.seg button{flex:1 1 auto;min-width:88px;border:1.5px solid var(--inbd);background:var(--inbg);font-weight:600}.seg button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--acx)}
 #pv{display:block;width:100%;border-radius:10px;margin-top:10px}
 .del{color:var(--dng);background:var(--dngbg);border-color:var(--dngbd);font-weight:700}.del.on{background:var(--dng);color:var(--card);border-color:var(--dng)}
+/* Menu glass */
+:root{--gl:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.3) 55%,rgba(255,255,255,.44));--glb:rgba(255,255,255,.85);--gls:0 10px 30px rgba(40,30,20,.2),inset 0 1px 0 rgba(255,255,255,.9);--ovg:rgba(246,245,242,.16);--gm:#3d4841}
+@media (prefers-color-scheme:dark){:root{--gl:linear-gradient(135deg,rgba(255,255,255,.2),rgba(20,28,24,.38) 50%,rgba(255,255,255,.1));--glb:rgba(255,255,255,.34);--gls:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);--ovg:rgba(16,18,16,.5);--gm:#d3dbd5}}
+body.home #bgimg{background:linear-gradient(var(--ovg),var(--ovg)),var(--bgurl) center/cover no-repeat}
+.gl{background:var(--gl);border:1px solid var(--glb);box-shadow:var(--gls);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-radius:24px;color:var(--tx)}
+.gm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 6px}
+.gm .gl{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:16px;text-align:left;transition:transform .12s}.gm .gl:active{transform:scale(.97)}
+.gm .big{grid-column:1/-1;flex-direction:row;align-items:center;padding:20px 18px}
+.gm i{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--ac);background:rgba(255,255,255,.5);border:1px solid var(--glb)}
+.gm .big i{width:64px;height:64px;border-radius:50%;background:var(--ac);color:var(--acx)}
+@media (prefers-color-scheme:dark){.gm i{background:rgba(255,255,255,.12)}}
+.gm svg{width:25px;height:25px}.gm .big svg{width:32px;height:32px}
+.gm b{display:block;font-size:15px;letter-spacing:.4px}.gm .big b{font-size:19px}.gm small{display:block;font-size:13px;color:var(--gm);margin-top:2px}
+.ft{width:fit-content;margin:18px auto 0;padding:9px 20px;border-radius:99px;font-size:12px;text-align:center}.ft b{display:block;letter-spacing:2.5px;margin-top:2px}
+#aq{background:var(--gl);color:var(--tx);border:1px solid var(--glb);border-radius:99px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@media (max-height:700px){#pg0 .logo{width:96px;height:96px;margin-bottom:8px}#pg0 .hero{margin-bottom:14px}#pg0 .hero h1{font-size:32px}}
 /* Kamera */
 #pgk{position:fixed;inset:0;z-index:10;background:#101512;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 .kt{display:flex;align-items:center;gap:8px;padding:8px 10px}
 .kt button,.kb button{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.25);color:#fff}
 .chip{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.13);white-space:nowrap}
 .chip.ok{background:#2f6f4f}.chip.er{background:#a13125}
+#tor{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}#tor svg{width:23px;height:23px}#tor[aria-pressed=true]{background:#f5be14;border-color:#f5be14;color:#1c1c1a}#tor[aria-pressed=true] .b{fill:currentColor}#tor[aria-pressed=true] .s{display:none}
 #vw{flex:1;position:relative;min-height:0;overflow:hidden}
 #vid,#ovl{position:absolute;transform-origin:center}
 #ovl{pointer-events:none}
+#flp{position:absolute;padding:0;border:0;background:none;border-radius:12px;touch-action:pan-y}#flp span{pointer-events:auto;position:absolute;right:0;top:-44px;height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:99px;background:rgba(16,21,18,.72);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13.5px;white-space:nowrap}
+#flp:active span{background:#2f6f4f}
 #gls{position:absolute;-webkit-backdrop-filter:blur(9px) saturate(1.5);backdrop-filter:blur(9px) saturate(1.5)}
 #kerr{position:absolute;inset:0;margin:auto;height:max-content;max-width:380px;padding:18px;text-align:center}
 #kerr p{margin:0 0 14px}
@@ -110,18 +122,17 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;f
 <div class="pg" id="pg0">
 <button class="x g" id="aq" hidden>&lsaquo; AmeeQuot</button>
 <div class="hero"><img class="logo" alt="TimeStamp" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI1NCIgZmlsbD0iIzA1MDcwNSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAyNTYpIHNjYWxlKC45MykgdHJhbnNsYXRlKC0yNTYgLTI2NikiPjxkZWZzPjxjbGlwUGF0aCBpZD0iYiI+PHJlY3QgeD0iNzIiIHk9IjE3MCIgd2lkdGg9IjM2OCIgaGVpZ2h0PSIyNTIiIHJ4PSI0MCIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSJtIj48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyOTYiIHI9Ijg2Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxwYXRoIGQ9Ik0xNzYgMTU4bDIyLTQyYTE4IDE4IDAgMCAxIDE2LTEwaDg0YTE4IDE4IDAgMCAxIDE2IDEwbDIyIDQyeiIgZmlsbD0iIzg0YzQ0MSIvPjxyZWN0IHg9IjEwMCIgeT0iMTM4IiB3aWR0aD0iNTIiIGhlaWdodD0iMjAiIHJ4PSI4IiBmaWxsPSIjMmE2YjM1Ii8+CjxnIGNsaXAtcGF0aD0idXJsKCNiKSI+PHJlY3QgeD0iNzIuMCIgeT0iMTcwLjAiIHdpZHRoPSI4My41IiBoZWlnaHQ9IjU0LjUiIGZpbGw9IiM4NGM0NDEiLz48cmVjdCB4PSI3Mi4wIiB5PSIyMzMuNSIgd2lkdGg9IjgzLjUiIGhlaWdodD0iNTQuNSIgZmlsbD0iIzg0YzQ0MSIvPjxyZWN0IHg9IjE2NC41IiB5PSIxNzAuMCIgd2lkdGg9IjgzLjUiIGhlaWdodD0iNTQuNSIgZmlsbD0iIzg0YzQ0MSIvPjxyZWN0IHg9IjE2NC41IiB5PSIyMzMuNSIgd2lkdGg9IjgzLjUiIGhlaWdodD0iNTQuNSIgZmlsbD0iIzg0YzQ0MSIvPjxyZWN0IHg9IjI2NC4wIiB5PSIxNzAuMCIgd2lkdGg9IjgzLjUiIGhlaWdodD0iNTQuNSIgZmlsbD0iIzJhNmIzNSIvPjxyZWN0IHg9IjI2NC4wIiB5PSIyMzMuNSIgd2lkdGg9IjgzLjUiIGhlaWdodD0iNTQuNSIgZmlsbD0iIzJhNmIzNSIvPjxyZWN0IHg9IjM1Ni41IiB5PSIxNzAuMCIgd2lkdGg9IjgzLjUiIGhlaWdodD0iNTQuNSIgZmlsbD0iIzJhNmIzNSIvPjxyZWN0IHg9IjM1Ni41IiB5PSIyMzMuNSIgd2lkdGg9IjgzLjUiIGhlaWdodD0iNTQuNSIgZmlsbD0iIzJhNmIzNSIvPjxyZWN0IHg9IjcyLjAiIHk9IjMwNC4wIiB3aWR0aD0iODMuNSIgaGVpZ2h0PSI1NC41IiBmaWxsPSIjMmE2YjM1Ii8+PHJlY3QgeD0iNzIuMCIgeT0iMzY3LjUiIHdpZHRoPSI4My41IiBoZWlnaHQ9IjU0LjUiIGZpbGw9IiMyYTZiMzUiLz48cmVjdCB4PSIxNjQuNSIgeT0iMzA0LjAiIHdpZHRoPSI4My41IiBoZWlnaHQ9IjU0LjUiIGZpbGw9IiMyYTZiMzUiLz48cmVjdCB4PSIxNjQuNSIgeT0iMzY3LjUiIHdpZHRoPSI4My41IiBoZWlnaHQ9IjU0LjUiIGZpbGw9IiMyYTZiMzUiLz48cmVjdCB4PSIyNjQuMCIgeT0iMzA0LjAiIHdpZHRoPSI4My41IiBoZWlnaHQ9IjU0LjUiIGZpbGw9IiM4NGM0NDEiLz48cmVjdCB4PSIyNjQuMCIgeT0iMzY3LjUiIHdpZHRoPSI4My41IiBoZWlnaHQ9IjU0LjUiIGZpbGw9IiM4NGM0NDEiLz48cmVjdCB4PSIzNTYuNSIgeT0iMzA0LjAiIHdpZHRoPSI4My41IiBoZWlnaHQ9IjU0LjUiIGZpbGw9IiM4NGM0NDEiLz48cmVjdCB4PSIzNTYuNSIgeT0iMzY3LjUiIHdpZHRoPSI4My41IiBoZWlnaHQ9IjU0LjUiIGZpbGw9IiM4NGM0NDEiLz48L2c+PHBhdGggZD0iTTI1NiAxNzB2MjUyTTcyIDI5NmgzNjgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI5NiIgcj0iMTEyIiBmaWxsPSIjMDUwNzA1Ii8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjk2IiByPSI5OSIgZmlsbD0iI2ZmZiIvPgo8ZyBjbGlwLXBhdGg9InVybCgjbSkiPjxyZWN0IHg9IjE2MCIgeT0iMjAwIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0iI2VlZjBlMiIvPjxwYXRoIGQ9Ik0xNjAgMjAwaDg0bC0xNCA3MC03MCAyMnoiIGZpbGw9IiNiOWRkOTQiLz48cGF0aCBkPSJNMzUyIDMxOGwtNzAgMjItMTggNjBoODh6IiBmaWxsPSIjYTlkNWVlIi8+PHBhdGggZD0iTTE2MCAzMjJsMTkyLTYyTTIzMiAyMDBsMzYgMTkyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTciLz48cGF0aCBkPSJNMTYwIDMyMmwxOTItNjJNMjMyIDIwMGwzNiAxOTIiIHN0cm9rZT0iI2Y1YmUxNCIgc3Ryb2tlLXdpZHRoPSI2Ii8+PC9nPgo8cGF0aCBkPSJNMjU2IDM1NmMtMTAtMjAtNDItNDctNDItNzlhNDIgNDIgMCAwIDEgODQgMGMwIDMyLTMyIDU5LTQyIDc5eiIgZmlsbD0iI2Q5MzAyNSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNzciIHI9IjE1IiBmaWxsPSIjZmZmIi8+PC9nPjwvc3ZnPg=="><h1>TimeStamp</h1></div>
-<div class="panel">
-<button class="menu2" data-go="kamera"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>AMBIL GAMBAR</b><small>Snap gambar dengan masa dan lokasi</small></span></button>
-<button class="menu2" data-go="galeri"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><span><b>GALERI</b><small id="hcount">Gambar ikut customer</small></span></button>
-<button class="menu2" data-go="tetapan"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span><b>TETAPAN</b><small>On/off data pada gambar</small></span></button>
+<div class="gm">
+<button class="gl big" data-go="kamera"><i><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span><b>AMBIL GAMBAR</b><small>Snap gambar dengan masa dan lokasi</small></span></button>
+<button class="gl" data-go="galeri"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/><circle cx="15.5" cy="8.5" r="1.5"/></svg></i><span><b>GALERI</b><small id="hcount">Gambar ikut customer</small></span></button>
+<button class="gl" data-go="tetapan"><i><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></i><span><b>TETAPAN</b><small>Data dan gaya bar</small></span></button>
 </div>
-<div class="foot">AmeeKitchen &middot; Your Cabinet Solution</div>
-<div class="foot" style="font-weight:800;letter-spacing:2.5px;margin-top:8px">OFFICE USE ONLY</div>
+<div class="gl ft">AmeeKitchen &middot; Your Cabinet Solution<b>OFFICE USE ONLY</b></div>
 </div>
 
 <div id="pgk" hidden>
-<div class="kt"><button class="x" data-back>&lsaquo; Menu</button><span style="flex:1"></span><span class="chip" id="cgps"></span><span class="chip" id="ctm"></span><button class="x" id="tor" hidden aria-pressed="false">Flash</button></div>
-<div id="vw"><video id="vid" playsinline muted autoplay></video><div id="gls" hidden></div><canvas id="ovl"></canvas><div id="fl"></div>
+<div class="kt"><button class="x" data-back>&lsaquo; Menu</button><span style="flex:1"></span><span class="chip" id="cgps"></span><span class="chip" id="ctm"></span><button id="tor" hidden aria-pressed="false" aria-label="Lampu flash"><svg viewBox="0 0 24 24"><path class="b" d="M13 2.5L5.5 13.5H11L10 21.5L18.5 10H12.6z"/><path class="s" d="M4 4l16 16"/></svg></button></div>
+<div id="vw"><video id="vid" playsinline muted autoplay></video><div id="gls" hidden></div><canvas id="ovl"></canvas><button id="flp" hidden><span><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><b id="fln"></b></span></button><div id="fl"></div>
 <div id="kerr" hidden><p id="kmsg"></p><button class="p" id="kfb" style="background:#6fc29a;color:#10231a;border:0">GUNA KAMERA TELEFON</button><button class="x" id="kre" style="margin-top:10px;background:none;color:#fff">Cuba semula</button></div></div>
 <div class="kb"><button id="kinfo"><span><b id="kc"></b><small id="kn"></small></span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></button>
 <div class="kr"><button class="rd" id="last" aria-label="Gambar terakhir"></button><button id="shut" aria-label="Snap gambar"></button><button class="rd" id="flip" aria-label="Tukar kamera"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 5v4h-4M20 13a8 8 0 0 1-14 4l-2-2M4 19v-4h4"/></svg></button></div></div>
@@ -144,9 +155,9 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;f
 </div>
 
 <div class="pg" id="pgt" hidden>
-<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><span class="ver">v1.3</span></div>
+<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><span class="ver">v1.5</span></div>
 <h1 class="ph">TETAPAN</h1>
-<div class="card"><h2>Data pada gambar</h2><canvas id="pv" aria-label="Contoh cap pada gambar"></canvas><div class="note" style="text-align:center">Contoh</div><label class="l">Gaya bar</label><div class="seg" id="gaya" style="margin:0 0 6px;flex-wrap:wrap"><button data-v="hijau">Hijau</button><button data-v="glass">Glass</button><button data-v="hitam">Hitam</button><button data-v="putih">Putih</button><button data-v="tiada">Tanpa latar</button></div><div id="sws"></div></div>
+<div class="card"><h2>Data pada gambar</h2><canvas id="pv" aria-label="Contoh cap pada gambar"></canvas><div class="note" style="text-align:center">Contoh. Tekan gambar untuk flip.</div><label class="l">Gaya bar</label><div class="seg" id="gaya" style="margin:0 0 6px;flex-wrap:wrap"><button data-v="hijau">Hijau</button><button data-v="glass">Glass</button><button data-v="hitam">Hitam</button><button data-v="putih">Putih</button><button data-v="tiada">Tanpa latar</button></div><div id="sws"></div></div>
 <div class="card"><h2>Masa Malaysia (GMT+8)</h2><div class="seg" id="tsrc"><button data-v="online">Online</button><button data-v="phone">Telefon</button></div><div class="note" id="tst"></div></div>
 <div class="card"><h2>Simpanan</h2><div id="sws2"></div><div class="note" id="stg"></div></div>
 <div class="note" style="text-align:center">Peta dan alamat &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--ac)">penyumbang OpenStreetMap</a></div>
@@ -162,7 +173,7 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;f
 
 <script>
 {
-const $=i=>document.getElementById(i),VER='v1.3',KEY='ameemark1';
+const $=i=>document.getElementById(i),VER='v1.5',KEY='ameemark1';
 const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* ---------- tetapan ---------- */
 let S={cust:true,masa:true,lokasi:true,coord:true,peta:true,nota:true,logo:false,gaya:'hijau',frame:false,tsrc:'online',dl:!iOS,fcust:'',fnota:'',flok:'',cam:'environment'};
@@ -210,7 +221,8 @@ setInterval(()=>{if(wid!==null){geo();tiles()}},5000);
 
 /* ---------- cap pada gambar ---------- */
 const cstr=p=>Math.abs(p.lat).toFixed(6)+'° '+(p.lat<0?'S':'N')+', '+Math.abs(p.lng).toFixed(6)+'° '+(p.lng<0?'W':'E');
-const snap=()=>({ts:now(),cust:S.fcust.trim(),nota:S.fnota.trim(),addr:S.flok.trim()||addr,pos:pos&&{...pos},map});
+let pg=1,FX=1; // muka bar: 1 = penuh, 2 = customer dan nota sahaja
+const snap=()=>({pg,ts:now(),cust:S.fcust.trim(),nota:S.fnota.trim(),addr:S.flok.trim()||addr,pos:pos&&{...pos},map});
 function wrap(g,t,w,max){const o=[];for(const para of t.split('\n')){let l='';for(let wd of para.split(/\s+/)){while(g.measureText(wd).width>w){let n=wd.length;while(n>1&&g.measureText(wd.slice(0,n)).width>w)n--;if(l){o.push(l);l=''}o.push(wd.slice(0,n));wd=wd.slice(n)}const n=l?l+' '+wd:wd;if(l&&g.measureText(n).width>w){o.push(l);l=wd}else l=n}if(l)o.push(l)}
   if(o.length>max){o.length=max;let s=o[max-1];while(s&&g.measureText(s+'…').width>w)s=s.slice(0,-1);o[max-1]=s+'…'}return o}
 /* kaca: kecilkan kawasan gambar kemudian besarkan semula (jalan di semua browser) */
@@ -233,28 +245,32 @@ function frame(g,W,H,u,top,d){ // bingkai sinematik: saiz gambar, ketepatan GPS,
   g.restore()}
 /* gaya bar: latar, tulisan, label, garis, bayang tulisan */
 const GY={hijau:['rgba(16,42,29,.76)','#fff','#a9dcc1','#f5be14',0],glass:['','#fff','#d8f5e4','#f5be14',.6],hitam:['rgba(0,0,0,.74)','#fff','#c9c9c4','#f5be14',0],putih:['rgba(255,255,255,.9)','#1c1c1a','#2f6f4f','#2f6f4f',0],tiada:['','#fff','#d8f5e4','#f5be14',.95]};
-function stamp(g,W,H,d,live){let R=null;const fr=S.frame,gl=S.gaya==='glass',[BG,TX,LB,LN,SD]=GY[S.gaya]||GY.hijau;
-  const u=Math.min(W,H)/100,f=3.35*u,m=fr?5*u:2.2*u,low=fr?12.6*u:m,pad=2.6*u,F=(s,w)=>g.font=`${w||500} ${s}px system-ui,Roboto,sans-serif`;
+function stamp(g,W,H,d,live){let R=null;const fr=S.frame,gl=S.gaya==='glass',[BG,TX,LB,LN,SD]=GY[S.gaya]||GY.hijau,p1=d.pg!==2,masa=S.masa&&p1,lg=S.logo&&p1&&$('logo').naturalWidth>0,hd=masa||lg;
+  const u=Math.min(W,H)/100,f=(p1?3.35:4)*u,m=fr?5*u:2.2*u,low=fr?12.6*u:m,pad=2.6*u,F=(s,w)=>g.font=`${w||500} ${s}px system-ui,Roboto,sans-serif`;
   const rows=[];
+  if(!p1){if(d.cust||live)rows.push(['Customer',d.cust||'Belum diisi',2,700]);if(d.nota||live)rows.push(['Nota',d.nota||'Belum diisi',8])}
+  else{
   if(S.cust&&d.cust)rows.push(['Customer',d.cust,2,700]);
   if(S.lokasi&&(d.addr||live))rows.push(['Lokasi',d.addr||'Mencari lokasi…',3]);
   if(S.coord&&(d.pos||live))rows.push(['Coordinate',d.pos?cstr(d.pos)+(d.pos.acc?' (±'+Math.round(d.pos.acc)+' m)':''):'Mencari GPS…',2]);
   if(S.nota&&d.nota)rows.push(['Nota',d.nota,4]);
-  const mp=S.peta&&d.pos&&(d.map||live);
+  }
+  const mp=p1&&S.peta&&d.pos&&(d.map||live);
   g.save();g.textBaseline='alphabetic';g.textAlign='left';
-  if(S.logo&&$('logo').complete){const z=15*u;g.drawImage($('logo'),W-z-(fr?6.4*u:m),fr?13*u:m,z,z)}
-  if(rows.length||S.masa||mp){
+  if(rows.length||hd||mp){
     const ms=mp?26*u:0,bw=W-2*m,tw=bw-2*pad-(mp?ms+pad:0);
     F(f*.8);const lw=rows.length?Math.max(...rows.map(r=>g.measureText(r[0]).width))+1.8*u:0;
     const L=rows.map(r=>{F(f,r[3]);return wrap(g,r[1],tw-lw,r[2])}),lh=f*1.32,gap=.7*u;
-    const th=S.masa?f*3.35:0,bh=Math.max(th+L.reduce((a,l)=>a+l.length*lh+gap,0)-(rows.length?gap:0),ms)+2*pad;
-    const x=m,y=H-low-bh,rr=(gl?3.2:2)*u;R={x,y,w:bw,h:bh,r:rr};g.save();g.beginPath();g.roundRect(x,y,bw,bh,rr);
+    const th=hd?f*3.35:0,bh=Math.max(th+L.reduce((a,l)=>a+l.length*lh+gap,0)-(rows.length?gap:0),ms)+2*pad;
+    const x=m,y=H-low-bh,rr=(gl?3.2:2)*u;R={x,y,w:bw,h:bh,r:rr};if(live&&FX<1){g.translate(x+bw/2,0);g.scale(Math.max(.01,FX),1);g.translate(-x-bw/2,0)}g.save();g.beginPath();g.roundRect(x,y,bw,bh,rr);
     if(gl){g.save();g.clip();if(!live)blur(g,x,y,bw,bh,u);g.fillStyle='rgba(14,26,20,.34)';g.fillRect(x,y,bw,bh);const G=g.createLinearGradient(x,y,x+bw*.35,y+bh);G.addColorStop(0,'rgba(255,255,255,.34)');G.addColorStop(.45,'rgba(255,255,255,.08)');G.addColorStop(1,'rgba(255,255,255,.16)');g.fillStyle=G;g.fillRect(x,y,bw,bh);g.restore();
       const B=g.createLinearGradient(x,y,x+bw,y+bh);B.addColorStop(0,'rgba(255,255,255,.95)');B.addColorStop(.5,'rgba(255,255,255,.3)');B.addColorStop(1,'rgba(255,255,255,.75)');g.strokeStyle=B;g.lineWidth=.3*u;g.stroke()}
     else if(BG){g.fillStyle=BG;g.fill()}
     g.restore();if(SD){g.shadowColor=`rgba(0,0,0,${SD})`;g.shadowBlur=(gl?.8:1.1)*u;g.shadowOffsetY=.12*u}
     let cy=y+pad;
-    if(S.masa){const t=my(d.ts);g.fillStyle=LN;g.fillRect(x+pad,cy,.8*u,f*2.8);const X=x+pad+2.2*u;g.fillStyle=TX;F(f*1.75,800);g.fillText(t.jam,X,cy+f*1.45);F(f*.98,500);g.fillText(t.tkh,X,cy+f*2.68);cy+=th}
+    let jw=0;if(masa){const t=my(d.ts);g.fillStyle=LN;g.fillRect(x+pad,cy,.8*u,f*2.8);const X=x+pad+2.2*u;g.fillStyle=TX;F(f*1.75,800);g.fillText(t.jam,X,cy+f*1.45);jw=X-x-pad+g.measureText(t.jam).width;F(f*.98,500);g.fillText(t.tkh,X,cy+f*2.68)}
+    if(lg){const z=Math.min(f*3.05,tw-jw-u),L0=x+pad,lx=!masa?L0:mp?L0+jw+(tw+pad-jw-z)/2:x+bw-pad-z;g.save();g.shadowColor='transparent';g.imageSmoothingQuality='high';g.drawImage($('logo'),lx,cy-.1*f,z,z);g.restore()}
+    if(hd)cy+=th;
     rows.forEach((r,i)=>{F(f*.8);g.fillStyle=LB;g.fillText(r[0],x+pad,cy+f);F(f,r[3]);g.fillStyle=TX;for(const l of L[i]){g.fillText(l,x+pad+lw,cy+f);cy+=lh}cy+=gap});
     if(mp){const X=x+bw-pad-ms,Y=y+bh-pad-ms;g.shadowColor='transparent';g.save();g.beginPath();g.roundRect(X,Y,ms,ms,1.4*u);g.clip();if(d.map)g.drawImage(d.map,X,Y,ms,ms);else{g.fillStyle=BG&&TX!=='#fff'?'rgba(0,0,0,.1)':'rgba(255,255,255,.18)';g.fillRect(X,Y,ms,ms);g.fillStyle=TX;F(2.6*u);g.textAlign='center';g.fillText(mErr?'Peta gagal':'Memuat peta…',X+ms/2,Y+ms*.8);g.textAlign='left'}
       if(d.map){
@@ -278,19 +294,24 @@ function twice(b,fn){const t=b.textContent;let k;const rs=()=>{clearTimeout(k);b
 /* ---------- kamera ---------- */
 let stream=null,camTok=0,ti=null,busy=false;
 function stopCam(){camTok++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('shut').disabled=true}
-function camErr(m){$('kmsg').textContent=m;$('kerr').hidden=false;$('shut').disabled=true;$('ovl').hidden=$('gls').hidden=true}
+function camErr(m){$('kmsg').textContent=m;$('kerr').hidden=false;$('shut').disabled=true;$('ovl').hidden=$('gls').hidden=$('flp').hidden=true}
 async function startCam(){
   stopCam();const k=camTok;$('kerr').hidden=true;$('tor').hidden=true;
   if(!navigator.mediaDevices?.getUserMedia)return camErr('Kamera dalam app perlukan alamat https (GitHub Pages).');
   try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:S.cam},width:{ideal:2560},height:{ideal:1920}}});
     if(k!==camTok){s.getTracks().forEach(t=>t.stop());return}
     stream=s;$('vid').srcObject=s;await $('vid').play().catch(()=>{});$('shut').disabled=false;$('ovl').hidden=false;
-    const c=s.getVideoTracks()[0].getCapabilities?.();$('tor').hidden=!c?.torch;$('tor').setAttribute('aria-pressed','false');$('tor').style.background=''
+    const c=s.getVideoTracks()[0].getCapabilities?.();$('tor').hidden=!c?.torch;$('tor').setAttribute('aria-pressed','false')
   }catch(e){if(k===camTok)camErr(e.name==='NotAllowedError'?'Kebenaran kamera ditolak. Benarkan kamera untuk laman ini dalam tetapan browser.':e.name==='NotFoundError'?'Tiada kamera dijumpai.':'Kamera tak dapat dibuka. Mungkin app lain sedang guna.')}}
 function lay(){ // letak video dan cap pada kotak yang sama, supaya apa nampak = apa disimpan
-  const v=$('vid'),o=$('ovl');if(!v.videoWidth||$('pgk').hidden)return;const W=$('vw').clientWidth,H=$('vw').clientHeight,s=Math.min(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s;
+  const v=$('vid'),o=$('ovl');if(!v.videoWidth||$('pgk').hidden||!$('kerr').hidden)return;const W=$('vw').clientWidth,H=$('vw').clientHeight,s=Math.min(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s;
   for(const e of[v,o])e.style.cssText=`width:${w}px;height:${h}px;left:${(W-w)/2}px;top:${(H-h)/2}px`;
-  const r=devicePixelRatio||1;o.width=w*r;o.height=h*r;const q=stamp(o.getContext('2d'),o.width,o.height,{...snap(),w:v.videoWidth,h:v.videoHeight},true),G=$('gls');G.hidden=!(q&&S.gaya==='glass');if(!G.hidden)G.style.cssText=`left:${(W-w)/2+q.x/r}px;top:${(H-h)/2+q.y/r}px;width:${q.w/r}px;height:${q.h/r}px;border-radius:${q.r/r}px`}
+  const r=devicePixelRatio||1;o.width=w*r;o.height=h*r;const q=stamp(o.getContext('2d'),o.width,o.height,{...snap(),w:v.videoWidth,h:v.videoHeight},true),G=$('gls');G.hidden=!(q&&S.gaya==='glass');if(!G.hidden)G.style.cssText=`left:${(W-w)/2+q.x/r}px;top:${(H-h)/2+q.y/r}px;width:${q.w/r}px;height:${q.h/r}px;border-radius:${q.r/r}px;transform:scaleX(${FX})`;
+  const P=$('flp'),z=q||{x:o.width*.05,y:o.height*.86,w:o.width*.9,h:o.height*.1};P.hidden=false;P.style.cssText=`left:${(W-w)/2+z.x/r}px;top:${(H-h)/2+z.y/r}px;width:${z.w/r}px;height:${z.h/r}px`;$('fln').textContent=pg===1?'1/2 Penuh':'2/2 Nota';P.setAttribute('aria-label','Flip bar. Kini muka '+pg+' dari 2')}
+let flA=0;
+function flip(draw){if(flA)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){pg=3-pg;return draw()}
+  const t0=performance.now();let sw=false;const st=t=>{const k=Math.min(1,Math.max(0,(t-t0)/360));if(k>=.5&&!sw){sw=true;pg=3-pg}FX=Math.abs(Math.cos(Math.PI*k));if(k>=1){FX=1;flA=0}else flA=requestAnimationFrame(st);draw()};flA=requestAnimationFrame(st)}
+let fx0=null;$('flp').onclick=()=>flip(lay);$('flp').addEventListener('touchstart',e=>{fx0=e.touches[0].clientX},{passive:true});$('flp').addEventListener('touchend',e=>{if(fx0!==null&&Math.abs(e.changedTouches[0].clientX-fx0)>40){e.preventDefault();flip(lay)}fx0=null})
 addEventListener('resize',lay);$('vid').addEventListener('resize',lay);$('vid').addEventListener('loadedmetadata',lay);
 function chips(){
   const g=$('cgps'),want=S.lokasi||S.coord||S.peta;g.hidden=!want;g.textContent=gerr||(pos?'GPS ±'+Math.round(pos.acc)+' m':'Cari GPS…');g.className='chip '+(gerr?'er':pos?'ok':'');
@@ -307,6 +328,7 @@ async function shoot(src,w,h){
     let ok=true;try{await tx1('readwrite',s=>{s.put(r)})}catch(e){ok=false}
     if(S.dl||!ok)dl(r);
     if(!ok)toast('Galeri app penuh atau disekat. Gambar dihantar ke folder Download.',1);
+    else if(d.pg===2)toast(d.cust||d.nota?'Disimpan (muka nota)':'Disimpan, tetapi nama dan nota kosong',!(d.cust||d.nota));
     else if((S.lokasi||S.coord)&&!d.pos&&!(S.flok&&!S.coord))toast('Disimpan, tetapi GPS belum dapat',1);
     else if(S.lokasi&&!d.addr)toast('Disimpan, tetapi alamat belum dapat',1);
     else if(S.peta&&d.pos&&!d.map)toast('Disimpan, tetapi peta belum dapat',1);
@@ -318,7 +340,7 @@ $('shut').onclick=()=>shoot($('vid'),$('vid').videoWidth,$('vid').videoHeight);
 $('flip').onclick=()=>{S.cam=S.cam==='user'?'environment':'user';save();startCam()};
 $('kre').onclick=startCam;$('kfb').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const i=new Image();i.src=URL.createObjectURL(f);try{await i.decode();const k=Math.min(1,4000/Math.max(i.naturalWidth,i.naturalHeight));await shoot(i,Math.round(i.naturalWidth*k),Math.round(i.naturalHeight*k))}catch(x){toast('Gambar tak dapat dibaca',1)}URL.revokeObjectURL(i.src)};
-$('tor').onclick=async()=>{const b=$('tor'),on=b.getAttribute('aria-pressed')!=='true';try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]});b.setAttribute('aria-pressed',on);b.style.background=on?'#f5be14':'';b.style.color=on?'#1c1c1a':''}catch(e){toast('Flash tak dapat dibuka',1)}};
+$('tor').onclick=async()=>{const b=$('tor'),on=b.getAttribute('aria-pressed')!=='true';try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]});b.setAttribute('aria-pressed',on)}catch(e){toast('Flash tak dapat dibuka',1)}};
 /* helaian maklumat */
 $('kinfo').onclick=async()=>{$('ic').value=S.fcust;$('in').value=S.fnota;$('il').value=S.flok;$('sh').hidden=false;
   try{const n=[...new Set((await getAll()).map(r=>r.cust).filter(Boolean))];$('cl').replaceChildren(...n.map(x=>new Option(x,x)))}catch(e){}};
@@ -353,13 +375,14 @@ $('vsh').onclick=()=>share([V]);$('vsv').onclick=()=>dlAll([V]);
 twice($('vdl'),async()=>{try{await tx1('readwrite',s=>{s.delete(V.id)});toast('Gambar dipadam');last();back()}catch(e){toast('Gagal padam',1)}});
 
 /* ---------- halaman tetapan ---------- */
-const SW=[['cust','Nama customer',''],['masa','Masa','Jam, hari dan tarikh Malaysia'],['lokasi','Lokasi','Alamat dari GPS, perlu internet'],['coord','Coordinate','Latitud dan longitud'],['peta','Peta kecil','Peta dengan pin, perlu internet'],['nota','Nota',''],['logo','Logo AmeeKitchen','Atas kanan gambar'],['frame','Cinematic frame','Saiz gambar, GPS, bateri dan jam']],SW2=[['dl','Salin ke folder Download','Selain galeri app, setiap gambar disalin ke telefon']];
+const SW=[['cust','Nama customer',''],['masa','Masa','Jam, hari dan tarikh Malaysia'],['lokasi','Lokasi','Alamat dari GPS, perlu internet'],['coord','Coordinate','Latitud dan longitud'],['peta','Peta kecil','Peta dengan pin, perlu internet'],['nota','Nota',''],['logo','Logo AmeeKitchen','Di kanan jam'],['frame','Cinematic frame','Saiz gambar, GPS, bateri dan jam']],SW2=[['dl','Salin ke folder Download','Selain galeri app, setiap gambar disalin ke telefon']];
 const mk=([k,a,b])=>{const l=document.createElement('label');l.className='sw';l.innerHTML=`<span><b>${a}</b>${b?`<small>${b}</small>`:''}</span><input type="checkbox" role="switch" id="sw-${k}"><i aria-hidden="true"></i>`;const i=l.querySelector('input');i.checked=S[k];i.onchange=()=>{S[k]=i.checked;save();chips();pv()};return l};
 $('sws').append(...SW.map(mk));$('sws2').append(...SW2.map(mk));
 const demoMap=(()=>{const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.fillStyle='#eceae2';g.fillRect(0,0,200,200);g.fillStyle='#cfe5c6';g.fillRect(118,0,82,70);g.strokeStyle='#fff';g.lineWidth=16;g.beginPath();g.moveTo(0,130);g.lineTo(200,85);g.moveTo(75,0);g.lineTo(100,200);g.stroke();g.fillStyle='#d8d2c6';for(const[x,y]of[[12,20],[12,65],[115,140],[155,130],[20,155]])g.fillRect(x,y,32,26);return c})();
 const bgI=new Image();bgI.onload=()=>pv();bgI.src=getComputedStyle(document.documentElement).getPropertyValue('--bgurl').trim().replace(/^url\(["']?|["']?\)$/g,'');
+$('pv').onclick=()=>{pg=3-pg;pv()};
 function pv(){const c=$('pv');if($('pgt').hidden)return;const W=c.width=900,H=c.height=760,g=c.getContext('2d');if(bgI.naturalWidth){const k=Math.max(W/bgI.naturalWidth,H/bgI.naturalHeight),w=bgI.naturalWidth*k,h=bgI.naturalHeight*k;g.drawImage(bgI,(W-w)/2,(H-h)/2,w,h)}
-  stamp(g,W,H,{ts:now(),cust:'Puan Aminah',nota:'Dapur kering, sinki pindah ke kiri',addr:'Jalan Contoh 1, Taman Contoh, 43000 Kajang, Selangor',pos:{lat:2.9935,lng:101.7874,acc:6},map:demoMap,w:1920,h:2560})}
+  stamp(g,W,H,{pg,ts:now(),cust:'Puan Aminah',nota:'Dapur kering, sinki pindah ke kiri',addr:'Jalan Contoh 1, Taman Contoh, 43000 Kajang, Selangor',pos:{lat:2.9935,lng:101.7874,acc:6},map:demoMap,w:1920,h:2560})}
 $('tsrc').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.tsrc=v;save();seg();sync();chips();pv()};
 const seg=()=>{for(const[i,v]of[['tsrc',S.tsrc],['gaya',S.gaya]])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
 $('gaya').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.gaya=v;save();seg();pv()};
@@ -371,8 +394,8 @@ function go(p){history.pushState({d:(history.state?.d||0)+1},'','#'+p);show()}
 function back(){if(history.state?.d>0)history.back();else{history.replaceState({d:0},'','#');show()}}
 function show(){const h=location.hash.slice(1),im=h.startsWith('gambar-'),id=im?'pgv':PG[h]||'pg0';$('sh').hidden=true;
   for(const i of['pg0','pgk','pgg','pgv','pgt'])$(i).hidden=i!==id;document.body.classList.toggle('home',id==='pg0');scrollTo(0,0);
-  if(id==='pgk'){if(cur!=='pgk'){info();startCam();try{screen.orientation.lock('any').catch(()=>{})}catch(e){}}gps(true);sync();chips();last();navigator.storage?.persist?.().catch(()=>{})}else if(cur==='pgk'){stopCam();gps(false);try{screen.orientation.unlock()}catch(e){}}
-  if(id==='pgg'){if(cur!=='pgg'&&cur!=='pgv')sel=null;gal()}if(im)view(h.slice(7));if(id==='pgt'){seg();sync();chips();pv();stg()}cur=id}
+  if(id==='pgk'){if(cur!=='pgk'){info();pg=1;startCam();try{screen.orientation.lock('any').catch(()=>{})}catch(e){}}gps(true);sync();chips();last();navigator.storage?.persist?.().catch(()=>{})}else if(cur==='pgk'){stopCam();gps(false);try{screen.orientation.unlock()}catch(e){}}
+  if(id==='pgg'){if(cur!=='pgg'&&cur!=='pgv')sel=null;gal()}if(im)view(h.slice(7));if(id==='pgt'){pg=1;seg();sync();chips();pv();stg()}cur=id}
 addEventListener('popstate',show);
 /* bila dibuka dari menu SITEVISIT dalam AmeeQuot */
 $('aq').hidden=!/\/timestamp\/(index\.html)?$/i.test(location.pathname);
