@@ -184,10 +184,10 @@ html.sp body{visibility:hidden}
 <script>(function(){try{if(/[?&]s=1(&|$)/.test(location.search)){document.documentElement.classList.add("sp");history.replaceState(history.state,"",location.pathname+location.hash);
 window.spEnd=function(){document.documentElement.classList.remove("sp");var e=document.getElementById("sp");if(e)e.remove()};setTimeout(window.spEnd,4000)}}catch(e){document.documentElement.classList.remove("sp")}})()</script>
 <style>
-/* Menu <-> SITEVISIT: latar kekal, isi sahaja yang fade. #gh.ts = latar sama seperti menu TimeStamp */
+/* Menu <-> SITEVISIT: latar bertukar perlahan ke gambar TimeStamp. #gh.ts = latar sama seperti menu TimeStamp */
 #gh.ts{z-index:-1}
-#gh.ts i{position:absolute;inset:0;background:linear-gradient(rgba(246,245,242,.16),rgba(246,245,242,.16)),var(--bgurl) center/cover no-repeat}
-@media (prefers-color-scheme:dark){#gh.ts i{background:linear-gradient(rgba(16,18,16,.5),rgba(16,18,16,.5)),var(--bgurl) center/cover no-repeat}}
+#gh.ts i{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%),#000 url(timestamp/bg.webp) center top/cover no-repeat}
+@media (min-aspect-ratio:3/5){#gh.ts i{background-size:auto,auto 100%}}
 html.hb #pg0{opacity:0}
 #gh{position:fixed;inset:0;z-index:14;overflow:hidden;pointer-events:none}
 /* Kesan tekan butang menu */
@@ -656,7 +656,7 @@ $("sndgo").onclick=function(){if(CU==="rm")return;var dst=$("snddst").value;if(!
 var pt=dst.split(":"),o=(pt[0]==="i"?S.items:S.acc)[+pt[1]];if(!o){$("sndmsg").textContent="Sasaran tidak ditemui.";return}o[pt[2]]=fn(v/12);save();$("sndmsg").textContent="Dihantar: "+fn(v)+" inci (= "+fn(v/12)+" ft) ke "+$("snddst").options[$("snddst").selectedIndex].text+"."};
 CU=S.cu||"in";$("cunit").value=CU;$("cunit").onchange=function(){CU=this.value;S.cu=CU;save();$("sndmsg").textContent=CU==="rm"?"Pilih unit mm, cm, inci, ft atau m untuk menghantar ukuran ke Kiraan quotation.":"";showCalc()};
 renderMem();showCalc()}
-var APP_VER="v6.45";
+var APP_VER="v6.46";
 function pupdTxt(){var u=S.pupd,el=$("pupd");if(!el)return;if(!u||!u.t){el.innerHTML="Kemas kini harga terakhir: <b>Belum direkod</b>";return}
 var d=new Date(u.t),z=function(n){return("0"+n).slice(-2)};
 el.innerHTML="Kemas kini harga terakhir: <b>"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+", "+z(d.getHours())+":"+z(d.getMinutes())+"</b> ("+(u.m==="import"?"Import":u.m==="carta"?"Carta harga 30.11.2026":"Manual")+")"}
@@ -927,14 +927,14 @@ p.animate([{opacity:0,transform:"scale(1.04)"},{opacity:1,transform:"none"}],{du
 $("hb5").onclick=function(){if(away)return;var go=function(){location.href="timestamp/"},p=$("pg0");
 if(!p.animate||calm&&calm.matches){go();return}
 end();flag(1);var g=veil(),E="ease-out",F="forwards";
-away={g:g,a:[g.animate([{opacity:0},{opacity:1}],{duration:180,easing:E,fill:F}),p.animate([{transform:"none",opacity:1},{transform:"scale(1.04)",opacity:0}],{duration:170,easing:E,fill:F})]};
+away={g:g,a:[g.animate([{opacity:0},{opacity:1}],{duration:260,easing:E,fill:F}),p.animate([{transform:"none",opacity:1},{transform:"scale(1.04)",opacity:0}],{duration:170,easing:E,fill:F})]};
 away.a[0].onfinish=function(){go();tm=setTimeout(function(){if(away)home()},6000)}};
 addEventListener("pagehide",function(){clearTimeout(tm)});
 addEventListener("pageshow",function(e){if(e.persisted){if(away)home();warm()}});
 /* muat TimeStamp awal di belakang supaya terbuka tanpa jeda (jika Chrome menyokong) */
 var sr=null;function warm(){try{if(!HTMLScriptElement.supports||!HTMLScriptElement.supports("speculationrules")||location.protocol==="file:")return;if(sr)sr.remove();
 sr=document.createElement("script");sr.type="speculationrules";sr.textContent='{"prerender":[{"source":"list","urls":["timestamp/"]}]}';document.head.appendChild(sr)}catch(e){}}
-addEventListener("load",function(){setTimeout(warm,1200)});
+addEventListener("load",function(){setTimeout(function(){new Image().src="timestamp/bg.webp";warm()},1200)});
 var aw=0;try{aw=sessionStorage.getItem("aq_away")}catch(e){}if(aw)home();else H.classList.remove("hb");
 })();
 </script>
