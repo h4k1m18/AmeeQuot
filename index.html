@@ -185,6 +185,7 @@ body{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 <button class="menu2" id="hb3"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></svg><span><b>KALKULATOR ASAS</b><small>Kira ukuran inci atau kaki</small></span></button>
 <button class="menu2" id="hb2"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><span><b>KIRAAN QUOTATION</b><small>Item, aksesori dan jumlah sebut harga</small></span></button>
 <button class="menu2" id="hb4"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span><b>KALKULATOR LAMINATE</b><small>Anggaran sheet laminate 4ft × 8ft</small></span></button>
+<button class="menu2" id="hb5"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>SITEVISIT</b><small>TimeStamp: gambar dengan masa dan lokasi</small></span></button>
 <button class="menu2" id="hb1"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span><b>TETAPAN HARGA</b><small>Senarai harga dan kunci harga</small></span></button>
 </div>
 <div class="foot">AmeeKitchen &middot; Your Cabinet Solution</div>
@@ -630,7 +631,7 @@ $("sndgo").onclick=function(){if(CU==="rm")return;var dst=$("snddst").value;if(!
 var pt=dst.split(":"),o=(pt[0]==="i"?S.items:S.acc)[+pt[1]];if(!o){$("sndmsg").textContent="Sasaran tidak ditemui.";return}o[pt[2]]=fn(v/12);save();$("sndmsg").textContent="Dihantar: "+fn(v)+" inci (= "+fn(v/12)+" ft) ke "+$("snddst").options[$("snddst").selectedIndex].text+"."};
 CU=S.cu||"in";$("cunit").value=CU;$("cunit").onchange=function(){CU=this.value;S.cu=CU;save();$("sndmsg").textContent=CU==="rm"?"Pilih unit mm, cm, inci, ft atau m untuk menghantar ukuran ke Kiraan quotation.":"";showCalc()};
 renderMem();showCalc()}
-var APP_VER="v6.41";
+var APP_VER="v6.42";
 function pupdTxt(){var u=S.pupd,el=$("pupd");if(!el)return;if(!u||!u.t){el.innerHTML="Kemas kini harga terakhir: <b>Belum direkod</b>";return}
 var d=new Date(u.t),z=function(n){return("0"+n).slice(-2)};
 el.innerHTML="Kemas kini harga terakhir: <b>"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+", "+z(d.getHours())+":"+z(d.getMinutes())+"</b> ("+(u.m==="import"?"Import":u.m==="carta"?"Carta harga 30.11.2026":"Manual")+")"}
@@ -704,7 +705,7 @@ if(t.getAttribute("data-iq")!==null){S.iq=t.value;save();totals();return}
 if(si!==null){var it=S.acc[si],m=accMatch(t.value);it.s=t.value;if(m.length&&m.indexOf(it.a)<0)it.a=m[0];save();renderAcc();var el=document.querySelector('[data-si="'+si+'"]');if(el){el.focus();var n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}return}
 var i=t.getAttribute("data-i");if(i===null)return;var k=t.getAttribute("data-k");S.acc[i][k]=(k==="a"||k==="hu"||k==="lu")?+t.value:t.value;if(k==="hu"||k==="lu"){save();renderAcc();return}if(k==="h"||k==="l")updCv(t);save();if(k==="a"){renderAcc();return}totals()});
 $("accs").addEventListener("click",function(e){var dq=e.target.getAttribute("data-iqd");if(dq!==null){S.iq=Math.max(0,(+S.iq||0)+(+dq));$("iqv").textContent=S.iq;save();totals();return}var r=e.target.getAttribute("data-ra");if(r!==null){S.acc.splice(+r,1);save();renderAcc()}});
-$("hb1").onclick=function(){showPg(1)};$("hb2").onclick=function(){showPg(2)};$("hb3").onclick=function(){showPg(3)};$("hb4").onclick=function(){showPg(4)};$("back4").onclick=function(){showPg(0)};
+$("hb5").onclick=function(){location.href="timestamp/"};$("hb1").onclick=function(){showPg(1)};$("hb2").onclick=function(){showPg(2)};$("hb3").onclick=function(){showPg(3)};$("hb4").onclick=function(){showPg(4)};$("back4").onclick=function(){showPg(0)};
 $("back1").onclick=$("back2").onclick=$("back3").onclick=function(){showPg(0)};$("c2").onclick=function(){showPg(2)};$("c3").onclick=function(){showPg(3)};
 $("cusrch").onclick=function(){var f=$("cufind");f.hidden=!f.hidden;$("cufmsg").textContent="";if(!f.hidden){f.value="";f.focus()}};$("cufind").oninput=function(){cuFind(this.value)};$("cufind").onkeydown=function(e){if(e.key==="Enter"){this.blur();this.hidden=true}};
 $("lockbtn").onclick=function(){if(!S.lock){S.lock=true;save();pwClose();applyLock();return}if(!$("pwbox").hidden){pwClose();return}pwOpen("ask")};
@@ -759,7 +760,7 @@ function goBack(){if(!$("wz").hidden){wzClose();return}if(revOn()){$("rev").hidd
 if(!$("pwbox").hidden&&page()===1){pwClose();foc($("lockbtn"));return}
 if(!$("cufind").hidden&&document.activeElement===$("cufind")){$("cufind").hidden=true;$("cufmsg").textContent="";return}
 if(page())showPg(0)}
-var HOME=[3,2,4,1],BTN={3:"hb3",2:"hb2",4:"hb4",1:"hb1"},last=0;
+var HOME=[3,2,4,5,1],BTN={3:"hb3",2:"hb2",4:"hb4",5:"hb5",1:"hb1"},last=0;
 document.addEventListener("keydown",function(e){
 if(!pc()||e.defaultPrevented||e.isComposing)return;
 var t=e.target,tag=t.tagName,k=e.key,typing=/^(INPUT|SELECT|TEXTAREA)$/.test(tag),pg=page(),go=function(f){e.preventDefault();f()};
@@ -777,8 +778,8 @@ if(pg===3&&e.code==="KeyH")return go(function(){$("sndgo").click()});
 return}
 if(e.ctrlKey||e.metaKey||e.altKey)return;
 if(pg===0&&!revOn()){
-if(/^[1-4]$/.test(k)&&!e.repeat)return go(function(){showPg(HOME[+k-1])});
-if(k==="ArrowDown"||k==="ArrowUp")return go(function(){var i=HOME.map(function(n){return BTN[n]}).indexOf(document.activeElement.id);i=i<0?(k==="ArrowDown"?0:3):(i+(k==="ArrowDown"?1:3))%4;foc($(BTN[HOME[i]]))});
+if(/^[1-5]$/.test(k)&&!e.repeat)return go(function(){$(BTN[HOME[+k-1]]).click()});
+if(k==="ArrowDown"||k==="ArrowUp")return go(function(){var i=HOME.map(function(n){return BTN[n]}).indexOf(document.activeElement.id);i=i<0?(k==="ArrowDown"?0:4):(i+(k==="ArrowDown"?1:4))%5;foc($(BTN[HOME[i]]))});
 return}
 if(k==="Enter"&&typing&&tag!=="TEXTAREA"){
 if(t.id==="pw1"||t.id==="pw2"){if($("pwbox").hidden)foc($("setfs").querySelector("summary"));return}
