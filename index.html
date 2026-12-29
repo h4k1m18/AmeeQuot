@@ -183,6 +183,17 @@ html.sp body{visibility:hidden}
 </style>
 <script>(function(){try{if(/[?&]s=1(&|$)/.test(location.search)){document.documentElement.classList.add("sp");history.replaceState(history.state,"",location.pathname+location.hash);
 window.spEnd=function(){document.documentElement.classList.remove("sp");var e=document.getElementById("sp");if(e)e.remove()};setTimeout(window.spEnd,4000)}}catch(e){document.documentElement.classList.remove("sp")}})()</script>
+<style>
+/* Menu <-> SITEVISIT (halaman lain): fade antara halaman */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+#gh{position:fixed;inset:0;z-index:14;overflow:hidden;pointer-events:none}
+/* Kesan tekan butang menu */
+#pg0 button{transition:transform .22s cubic-bezier(.2,0,0,1)}
+#pg0 button.prs{transform:scale(.96);transition-duration:.07s}
+@media (prefers-reduced-motion:reduce){#pg0 button.prs{transform:none}}
+@media print{#gh{display:none!important}}
+</style>
+<script>addEventListener("pagereveal",function(e){var v=e.viewTransition,n=window.navigation&&navigation.activation;if(v&&n&&n.navigationType==="reload"){v.ready.catch(function(){});v.skipTransition()}})</script>
 </head>
 <body>
 <div id="bgimg" class="home"></div>
@@ -642,7 +653,7 @@ $("sndgo").onclick=function(){if(CU==="rm")return;var dst=$("snddst").value;if(!
 var pt=dst.split(":"),o=(pt[0]==="i"?S.items:S.acc)[+pt[1]];if(!o){$("sndmsg").textContent="Sasaran tidak ditemui.";return}o[pt[2]]=fn(v/12);save();$("sndmsg").textContent="Dihantar: "+fn(v)+" inci (= "+fn(v/12)+" ft) ke "+$("snddst").options[$("snddst").selectedIndex].text+"."};
 CU=S.cu||"in";$("cunit").value=CU;$("cunit").onchange=function(){CU=this.value;S.cu=CU;save();$("sndmsg").textContent=CU==="rm"?"Pilih unit mm, cm, inci, ft atau m untuk menghantar ukuran ke Kiraan quotation.":"";showCalc()};
 renderMem();showCalc()}
-var APP_VER="v6.43";
+var APP_VER="v6.44";
 function pupdTxt(){var u=S.pupd,el=$("pupd");if(!el)return;if(!u||!u.t){el.innerHTML="Kemas kini harga terakhir: <b>Belum direkod</b>";return}
 var d=new Date(u.t),z=function(n){return("0"+n).slice(-2)};
 el.innerHTML="Kemas kini harga terakhir: <b>"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+", "+z(d.getHours())+":"+z(d.getMinutes())+"</b> ("+(u.m==="import"?"Import":u.m==="carta"?"Carta harga 30.11.2026":"Manual")+")"}
@@ -878,6 +889,30 @@ var a=m.animate(calm?[{opacity:1},{opacity:0}]:[{transform:"scale(1)",filter:"bl
 if(!calm)p.animate([{transform:"scale(.95)",opacity:0},{transform:"none",opacity:1}],{duration:600,easing:"cubic-bezier(.2,0,0,1)"});
 a.onfinish=spEnd},120)})})};
 (m.decode?m.decode():Promise.resolve()).then(go,go)}catch(e){spEnd()}})();
+</script>
+<script>
+/* Fade premium: menu utama <-> halaman lain. Antara halaman lain tiada animasi */
+(function(){var o=showPg,gh=null;
+function end(){if(gh){gh.remove();gh=null}}
+(function(){var b=null,P=$("pg0"),up=function(){if(b){b.classList.remove("prs");b=null}};
+P.addEventListener("pointerdown",function(e){up();b=e.target.closest("button");if(b)b.classList.add("prs")});
+["pointerup","pointercancel","pagehide"].forEach(function(t){addEventListener(t,up)})})();
+showPg=function(n){end();var p=$("pg0"),mv=p.animate&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches),ok=mv&&n>0&&!p.hidden,g=null,c;
+if(mv&&n===0&&p.hidden){try{g=document.createElement("div");g.id="gh";g.appendChild($("bgimg").cloneNode(false))}catch(e){g=null}
+o.apply(this,arguments);if(!g)return;
+try{gh=g;g.style.zIndex=-1;document.body.appendChild(g);
+g.animate([{opacity:1},{opacity:0}],{duration:360,easing:"ease-out",fill:"forwards"}).onfinish=function(){if(gh===g)end()};
+p.animate([{opacity:0,transform:"scale(1.04)"},{opacity:1,transform:"none"}],{duration:320,easing:"cubic-bezier(.2,0,0,1)"})}catch(e){end()}
+return}
+if(ok)try{var r=p.getBoundingClientRect();g=document.createElement("div");g.id="gh";g.inert=true;g.setAttribute("aria-hidden","true");
+g.appendChild($("bgimg").cloneNode(false));c=p.cloneNode(true);[].forEach.call(c.querySelectorAll(".prs"),function(x){x.classList.remove("prs")});c.style.cssText+=";position:absolute;margin:0;left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";g.appendChild(c)}catch(e){g=null}
+o.apply(this,arguments);if(!g)return;
+try{gh=g;document.body.appendChild(g);
+c.animate([{transform:"none",opacity:1},{transform:"scale(1.04)",opacity:0}],{duration:170,easing:"ease-out",fill:"forwards"});
+g.animate([{opacity:1},{opacity:0}],{duration:380,easing:"ease-out",fill:"forwards"}).onfinish=function(){if(gh===g)end()};
+var q=$("pg"+n);q.animate([{opacity:0},{opacity:1}],{duration:280,delay:110,easing:"ease-out",fill:"backwards"});
+/* gerakkan isi sahaja; bar Jumlah yang melekat di bawah tidak digerakkan */
+[].forEach.call(q.children,function(x){if(getComputedStyle(x).position==="fixed")return;x.animate([{transform:"translateY(18px)"},{transform:"none"}],{duration:340,delay:110,easing:"cubic-bezier(.2,0,0,1)",fill:"backwards"})})}catch(e){end()}}})();
 </script>
 </body>
 </html>

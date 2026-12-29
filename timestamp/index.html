@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TimeStamp v1.6</title>
+<title>TimeStamp v1.7</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f6f4f">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -113,6 +113,7 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;f
 #sh h2{margin:0;font-size:18px}
 #toast{position:fixed;left:12px;right:12px;top:calc(62px + env(safe-area-inset-top,0px));z-index:40;margin:auto;width:fit-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1f4d37;color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 4px 18px rgba(0,0,0,.35)}#toast.er{background:#a13125}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}}
 </style>
 </head>
 <body class="home">
@@ -155,7 +156,7 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;f
 </div>
 
 <div class="pg" id="pgt" hidden>
-<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><span class="ver">v1.6</span></div>
+<div class="navrow"><button class="x g" data-back>&lsaquo; Menu</button><span class="ver">v1.7</span></div>
 <h1 class="ph">TETAPAN</h1>
 <div class="card"><h2>Data pada gambar</h2><canvas id="pv" aria-label="Contoh cap pada gambar"></canvas><div class="note" style="text-align:center">Contoh. Tekan gambar untuk flip.</div><label class="l">Gaya bar</label><div class="seg" id="gaya" style="margin:0 0 6px;flex-wrap:wrap"><button data-v="hijau">Hijau</button><button data-v="glass">Glass</button><button data-v="hitam">Hitam</button><button data-v="putih">Putih</button><button data-v="tiada">Tanpa latar</button></div><div id="sws"></div></div>
 <div class="card"><h2>Masa Malaysia (GMT+8)</h2><div class="seg" id="tsrc"><button data-v="online">Online</button><button data-v="phone">Telefon</button></div><div class="note" id="tst"></div></div>
@@ -173,7 +174,7 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;f
 
 <script>
 {
-const $=i=>document.getElementById(i),VER='v1.6',KEY='ameemark1';
+const $=i=>document.getElementById(i),VER='v1.7',KEY='ameemark1';
 const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* ---------- tetapan ---------- */
 let S={cust:true,masa:true,lokasi:true,coord:true,peta:true,nota:true,logo:false,gaya:'hijau',frame:false,tsrc:'online',dl:!iOS,fcust:'',fnota:'',flok:'',cam:'environment'};
