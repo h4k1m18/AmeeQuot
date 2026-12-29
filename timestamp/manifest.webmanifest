@@ -2,12 +2,11 @@
  "id": "./",
  "name": "TimeStamp",
  "short_name": "TimeStamp",
- "description": "Time mark gambar site visit",
  "lang": "ms",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f6f5f2",
+ "background_color": "#050705",
  "theme_color": "#2f6f4f",
  "icons": [
   {
