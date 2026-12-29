@@ -7,6 +7,7 @@
       <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://h4k1m18.github.io/AmeeQuot/"/>
       <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/hijau"/>
       <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/hitam"/>
+      <meta-data android:name="android.support.customtabs.trusted.DISPLAY_MODE" android:value="sticky-immersive"/>
       <meta-data android:name="android.support.customtabs.trusted.FALLBACK_STRATEGY" android:value="customtabs"/>
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
