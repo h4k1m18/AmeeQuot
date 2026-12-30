@@ -280,6 +280,13 @@ body.home::after{display:none}
 #inf[open],#inf[open]::backdrop{opacity:1;transform:none}
 @starting-style{#inf[open],#inf[open]::backdrop{opacity:0}#inf[open]{transform:translateY(14px) scale(.95)}}
 }
+/* Kalkulator Asas: satu skrin penuh, SIMPAN NILAI sentiasa nampak */
+#calc{display:flex;flex-direction:column;min-height:calc(100vh - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:min(1000px,calc(100svh - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}
+#calc+div{margin-top:16px}#calc>*{flex:none}#calc .ph{margin:6px 0 10px}#calc .card{margin-bottom:10px}
+#calc .kp{flex:1 1 auto;grid-template-rows:repeat(5,minmax(44px,1fr))}#calc .kp button{height:auto;min-height:0;font-size:clamp(22px,3.5vh,32px)}
+#calc #cx{height:clamp(34px,5.5vh,50px);line-height:clamp(34px,5.5vh,50px)}
+#calc #csave{margin-top:10px;padding:14px;font-size:16px}#calc #cmsg{margin:4px 0 0;min-height:18px;line-height:18px;text-align:center}
+@media (max-height:720px){#calc .ph{font-size:19px;margin:2px 0 6px}#calc .card{padding:6px 12px 8px!important;margin-bottom:8px}#calc .card>label{display:none}#calc #cr{height:82px!important;margin-top:0!important;line-height:1.18}#calc #csave{padding:11px;margin-top:8px}}
 /* Kad update dalam Tetapan dan kotak info */
 #gbtn.ada::after{content:"";position:absolute;right:7px;top:7px;width:12px;height:12px;border-radius:50%;background:#e5322d;border:2px solid #fff}
 #inf .updc{border-top:1px solid rgba(255,255,255,.14);padding:12px 0}#inf .updc .uh b{font-size:14.5px;color:inherit}#inf .updc .uchk{width:auto;margin:0;background:none;color:var(--ac);border-color:var(--ac)}
@@ -1021,14 +1028,15 @@ if(!EM&&'serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigat
 <div class="bar"><div><span style="display:block;font-size:12px;font-weight:400;color:var(--mut)">Jumlah</span><span id="total">RM 0.00</span></div><button class="p" id="revbtn" style="width:auto;font-size:15px;font-weight:700;text-transform:uppercase">FINAL REVIEW</button></div>
 </div>
 <div id="pg3" hidden>
+<div id="calc">
 <div class="navrow"><button class="x g" id="back3">&lsaquo; Menu</button><button class="x g" id="c2">Kiraan quotation &rsaquo;</button></div>
 <h1 class="ph">KALKULATOR ASAS</h1>
 <div class="card" style="padding:8px 12px 12px"><label style="margin-top:0">Unit kalkulator</label><div style="display:flex;gap:8px;align-items:center"><select id="cunit" style="flex:1;min-width:0;margin:0"><option value="mm">Millimeter (mm)</option><option value="cm">Sentimeter (cm)</option><option value="in">Inci (inches)</option><option value="ft">Kaki (ft)</option><option value="m">Meter (m)</option><option value="rm">Ringgit (RM)</option></select><button class="x g" id="cusrch" type="button" aria-label="Cari unit" style="flex:none;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="pointer-events:none"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></div><input type="search" id="cufind" placeholder="Cari unit… (cth: inci, kaki, mm, RM)" autocomplete="off" hidden style="margin-top:8px"><div class="note" id="cufmsg" style="margin:4px 0 0"></div></div>
-<div class="card"><div id="cx" style="font-size:26px;text-align:right;height:36px;line-height:36px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none">0</div><div id="cr" style="text-align:right;color:var(--mut);margin-top:6px;height:100px;overflow:hidden"></div></div>
+<div class="card"><div id="cx" style="font-size:26px;text-align:right;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none">0</div><div id="cr" style="text-align:right;color:var(--mut);margin-top:6px;height:100px;overflow:hidden"></div></div>
 <div class="kp" id="kp"></div>
 <button class="p" id="csave" style="margin-top:10px;font-weight:700">SIMPAN NILAI</button>
-<div class="note" id="cmsg"></div>
-<h2 class="sh">SAVED</h2>
+<div class="note" id="cmsg" role="status"></div>
+</div>
 <div style="text-align:right;margin-bottom:6px"><button class="x clr" id="cclr">CLEAR ALL</button></div>
 <div class="card" id="cmem" style="padding-top:2px;padding-bottom:2px"></div>
 <h2 class="sh">HANTAR KE KIRAAN QUOTATION</h2>
@@ -1419,7 +1427,7 @@ $("sndgo").onclick=function(){if(CU==="rm")return;var dst=$("snddst").value;if(!
 var pt=dst.split(":"),o=(pt[0]==="i"?S.items:S.acc)[+pt[1]];if(!o){$("sndmsg").textContent="Sasaran tidak ditemui.";return}o[pt[2]]=fn(v/12);save();$("sndmsg").textContent="Dihantar: "+fn(v)+" inci (= "+fn(v/12)+" ft) ke "+$("snddst").options[$("snddst").selectedIndex].text+"."};
 CU=S.cu||"in";$("cunit").value=CU;$("cunit").onchange=function(){CU=this.value;S.cu=CU;save();$("sndmsg").textContent=CU==="rm"?"Pilih unit mm, cm, inci, ft atau m untuk menghantar ukuran ke Kiraan quotation.":"";showCalc()};
 renderMem();showCalc()}
-var APP_VER="v6.68";
+var APP_VER="v6.69";
 function pupdTxt(){var u=S.pupd,el=$("pupd");if(!el)return;if(!u||!u.t){el.innerHTML="Kemas kini harga terakhir: <b>Belum direkod</b>";return}
 var d=new Date(u.t),z=function(n){return("0"+n).slice(-2)};
 el.innerHTML="Kemas kini harga terakhir: <b>"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+", "+z(d.getHours())+":"+z(d.getMinutes())+"</b> ("+(u.m==="import"?"Import":u.m==="carta"?"Carta harga 30.11.2026":"Manual")+")"}
@@ -1453,7 +1461,7 @@ function cuFind(q){q=q.trim().toLowerCase();if(!q){$("cufmsg").textContent="";re
 ["mm","cm","in","ft","m","rm"].forEach(function(v){if(hit)return;var o=sel.querySelector('option[value="'+v+'"]');if(v===q||(o&&o.text.toLowerCase().indexOf(q)>=0))hit=v});
 if(!hit)["mm","cm","in","ft","m","rm"].forEach(function(v){if(!hit&&CU_ALIAS[v].split(" ").some(function(w){return w.indexOf(q)===0}))hit=v});
 if(hit){if(sel.value!==hit){sel.value=hit;sel.onchange()}$("cufmsg").textContent="Unit: "+sel.options[sel.selectedIndex].text}else $("cufmsg").textContent="Unit tidak ditemui."}
-function fitCx(){var x=$("cx");if(!x)return;x.style.fontSize="26px";var f=26;while(f>15&&x.scrollWidth>x.clientWidth){f-=1;x.style.fontSize=f+"px"}x.scrollLeft=x.scrollWidth}
+function fitCx(){var x=$("cx");if(!x)return;var f=Math.round(Math.max(26,Math.min(38,innerHeight*.042)));x.style.fontSize=f+"px";while(f>15&&x.scrollWidth>x.clientWidth){f-=1;x.style.fontSize=f+"px"}x.scrollLeft=x.scrollWidth}
 var _showCalc0=showCalc;showCalc=function(){_showCalc0.apply(this,arguments);fitCx()};
 function init(){
 load();

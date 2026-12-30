@@ -1,12 +1,12 @@
 {
- "v": "v6.68",
+ "v": "v6.69",
  "info": [
-  "Tanda merah pada ikon gear bila ada versi baru",
-  "CHECK UPDATE dalam kotak info juga"
+  "Kalkulator Asas satu skrin penuh, butang lebih besar",
+  "Label SAVED dibuang"
  ],
  "files": {
-  "./": 910088,
-  "./index.html": 910088,
+  "./": 911174,
+  "./index.html": 911174,
   "./manifest.webmanifest": 1719,
   "./icon-48.png": 3694,
   "./icon-72.png": 6385,
