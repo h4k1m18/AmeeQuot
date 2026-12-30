@@ -178,7 +178,9 @@ html.sp,html.sp body{background:#000!important}
 html.sp body{visibility:hidden}
 #sp{position:fixed;inset:0;z-index:99;visibility:visible;pointer-events:none;overflow:hidden}
 #sp i{position:absolute;inset:0;background:#000}
-#sp img{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;will-change:transform,opacity,filter}
+#sp img{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;will-change:transform}
+#sp b{position:absolute;inset:0;background:var(--bgurl) center/cover no-repeat;opacity:0;will-change:transform,opacity}
+#sp u{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;box-shadow:0 0 60px 10px rgba(255,232,195,.5);opacity:0}
 @media print{#sp{display:none!important}}
 </style>
 <script>(function(){try{if(/[?&]s=1(&|$)/.test(location.search)){document.documentElement.classList.add("sp");history.replaceState(history.state,"",location.pathname+location.hash);
@@ -264,6 +266,13 @@ body.home::after{display:none}
 .rvc .rv:last-child{border-bottom:0}
 .rvc .rv.gt{margin-top:4px;padding:12px 0 4px;border-bottom:0}
 #rev.out[hidden]{display:block!important;pointer-events:none}
+#wz.out[hidden]{display:flex!important;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+#inf,#inf::backdrop{opacity:0;transition:opacity .22s ease-out,transform .28s cubic-bezier(.2,0,0,1),overlay .28s allow-discrete,display .28s allow-discrete}
+#inf{transform:translateY(14px) scale(.95)}
+#inf[open],#inf[open]::backdrop{opacity:1;transform:none}
+@starting-style{#inf[open],#inf[open]::backdrop{opacity:0}#inf[open]{transform:translateY(14px) scale(.95)}}
+}
 /* Tema cerah (suis matahari di menu) */
 html.lt{color-scheme:light;--bg:#f3eee6;--card:rgba(255,255,255,.72);--cardov:#fff;--tx:#1c1a17;--mut:#57534b;--bd:rgba(60,48,36,.22);--ac:#2f6f4f;--acx:#fff;--dng:#b83224;--dngbg:rgba(192,57,43,.1);--dngbd:rgba(192,57,43,.4);--ring:rgba(245,190,20,.6);--inbg:rgba(255,255,255,.8);--inbd:rgba(47,111,79,.6);--info:rgba(47,111,79,.16);--glb:rgba(60,48,36,.22);--gl:linear-gradient(100deg,rgba(255,255,255,.92),rgba(255,255,255,.84));--t1:rgba(250,247,242,.66);--t2:rgba(244,239,231,.86);--tb:#f3eee6}
 html.lt select option,html.lt select optgroup{background-color:#fff!important}html.lt select option:checked{background-color:#2f6f4f!important;color:#fff!important}
@@ -1372,7 +1381,7 @@ $("sndgo").onclick=function(){if(CU==="rm")return;var dst=$("snddst").value;if(!
 var pt=dst.split(":"),o=(pt[0]==="i"?S.items:S.acc)[+pt[1]];if(!o){$("sndmsg").textContent="Sasaran tidak ditemui.";return}o[pt[2]]=fn(v/12);save();$("sndmsg").textContent="Dihantar: "+fn(v)+" inci (= "+fn(v/12)+" ft) ke "+$("snddst").options[$("snddst").selectedIndex].text+"."};
 CU=S.cu||"in";$("cunit").value=CU;$("cunit").onchange=function(){CU=this.value;S.cu=CU;save();$("sndmsg").textContent=CU==="rm"?"Pilih unit mm, cm, inci, ft atau m untuk menghantar ukuran ke Kiraan quotation.":"";showCalc()};
 renderMem();showCalc()}
-var APP_VER="v6.59";
+var APP_VER="v6.61";
 function pupdTxt(){var u=S.pupd,el=$("pupd");if(!el)return;if(!u||!u.t){el.innerHTML="Kemas kini harga terakhir: <b>Belum direkod</b>";return}
 var d=new Date(u.t),z=function(n){return("0"+n).slice(-2)};
 el.innerHTML="Kemas kini harga terakhir: <b>"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+", "+z(d.getHours())+":"+z(d.getMinutes())+"</b> ("+(u.m==="import"?"Import":u.m==="carta"?"Carta harga 30.11.2026":"Manual")+")"}
@@ -1594,21 +1603,29 @@ var mo=new MutationObserver(sync);["pg0","pg1","pg2","pg3","pg4","rev","wz"].for
 sync()})();
 </script>
 <script>
-/* Splash APK: sambung logo dari skrin pembuka, kemudian logo membesar + kabur dan menu muncul */
+/* Splash APK: sambung logo dari skrin pembuka, dapur menyala, logo naik ke tempatnya dalam menu */
 (function(){var H=document.documentElement;if(!H.classList.contains("sp"))return;
-try{var o=document.createElement("div"),b=document.createElement("i"),m=new Image(),p=$("pg0");
-m.alt="";m.src=p.querySelector("img.logo").src;o.id="sp";o.setAttribute("aria-hidden","true");o.appendChild(b);o.appendChild(m);
+try{var o=document.createElement("div"),b=document.createElement("i"),f=document.createElement("b"),g=document.createElement("u"),m=new Image(),p=$("pg0"),L=p.querySelector("img.logo"),ph=new Image();
+m.alt="";m.src=L.src;o.id="sp";o.setAttribute("aria-hidden","true");b.appendChild(f);o.appendChild(b);o.appendChild(g);o.appendChild(m);
+ph.src=getComputedStyle(H).getPropertyValue("--bgurl").trim().replace(/^url\(["']?|["']?\)$/g,"");
+var dc=function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()};
 var go=function(){document.body.appendChild(o);
 /* tunggu skrin pembuka Android hilang di atas gambar yang sama */
 requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){
-H.classList.remove("sp");
+if(!o.isConnected)return;
 if(!o.animate){spEnd();return}
-var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,E="cubic-bezier(.3,0,.2,1)";
-b.animate([{opacity:1},{opacity:0}],{duration:600,easing:"ease-out",fill:"forwards"});
-var a=m.animate(calm?[{opacity:1},{opacity:0}]:[{transform:"scale(1)",filter:"blur(0px)",opacity:1},{opacity:.75,offset:.4},{transform:"scale(1.6)",filter:"blur(16px)",opacity:0}],{duration:600,easing:E,fill:"forwards"});
-if(!calm)p.animate([{transform:"scale(.95)",opacity:0},{transform:"none",opacity:1}],{duration:600,easing:"cubic-bezier(.2,0,0,1)"});
-a.onfinish=spEnd},120)})})};
-(m.decode?m.decode():Promise.resolve()).then(go,go)}catch(e){spEnd()}})();
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,E="cubic-bezier(.3,0,.1,1)",S="cubic-bezier(.2,0,0,1)",O="ease-out";
+function an(e,k,t,d,z){return e.animate(k,{delay:t,duration:d,easing:z,fill:"both"})}
+var r=L.getBoundingClientRect(),y=r.top+r.height/2-innerHeight/2,x=r.left+r.width/2-innerWidth/2;
+H.classList.remove("sp");
+if(calm||p.hidden){an(o,[{opacity:1},{opacity:0}],0,400,O).onfinish=spEnd;return}
+var u=[an(p,[{opacity:0,transform:"translateY(26px)"},{opacity:1,transform:"none"}],800,420,S),an(L,[{opacity:0},{opacity:1}],1160,120,"linear")];
+an(f,[{opacity:0,transform:"scale(1.12)"},{opacity:1,offset:.78},{opacity:1,transform:"none"}],0,800,O);
+an(g,[{opacity:0},{opacity:1,offset:.5},{opacity:0}],0,650,O);
+an(b,[{opacity:1},{opacity:0}],620,500,O);
+an(m,[{transform:"none"},{transform:"translate("+x+"px,"+y+"px) scale("+r.width/240+")"}],550,600,E);
+u[1].onfinish=function(){u.forEach(function(a){a.cancel()});spEnd()}},120)})})};
+Promise.all([dc(m),dc(ph)]).then(go,go)}catch(e){spEnd()}})();
 </script>
 <script>
 /* Fade premium: menu utama <-> halaman lain. Antara halaman lain tiada animasi */
@@ -1686,6 +1703,15 @@ if(was){r.classList.add("out");var a=r.animate([{opacity:1},{opacity:0}],{durati
 run=[r.animate([{opacity:0},{opacity:1}],{duration:280,easing:"ease-out"})];
 [].forEach.call($("revbody").children,function(x){run.push(x.animate([{transform:"translateY(18px)"},{transform:"none"}],{duration:340,easing:"cubic-bezier(.2,0,0,1)"}))})
 }).observe(r,{attributes:true,attributeFilter:["hidden"]});
+addEventListener("beforeprint",stop)})();
+/* Kotak amaran "Semak sebelum Final Review" */
+(function(){var w=$("wz"),was=w.hidden,run=[],calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)"),S="translateY(14px) scale(.95)";
+function stop(){run.forEach(function(a){a.onfinish=null;a.cancel()});run=[];w.classList.remove("out")}
+new MutationObserver(function(){if(w.hidden===was)return;was=w.hidden;stop();
+var b=w.querySelector(".wzb");if(!w.animate||!b||calm&&calm.matches)return;
+if(was){w.classList.add("out");var a=w.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-out",fill:"forwards"});run=[a,b.animate([{transform:"none"},{transform:S}],{duration:200,easing:"ease-out",fill:"forwards"})];a.onfinish=stop;return}
+run=[w.animate([{opacity:0},{opacity:1}],{duration:220,easing:"ease-out"}),b.animate([{transform:S},{transform:"none"}],{duration:280,easing:"cubic-bezier(.2,0,0,1)"})]
+}).observe(w,{attributes:true,attributeFilter:["hidden"]});
 addEventListener("beforeprint",stop)})();
 </script>
 </body>
