@@ -1,0 +1,25 @@
+{
+ "v": "v6.67",
+ "info": [
+  "Butang CHECK UPDATE dan UPDATE dalam Tetapan",
+  "App tidak lagi memuat turun apa-apa sendiri semasa dibuka"
+ ],
+ "files": {
+  "./": 907825,
+  "./index.html": 907825,
+  "./manifest.webmanifest": 1719,
+  "./icon-48.png": 3694,
+  "./icon-72.png": 6385,
+  "./icon-96.png": 9040,
+  "./icon-128.png": 12945,
+  "./icon-144.png": 14751,
+  "./icon-192.png": 21432,
+  "./icon-256.png": 32377,
+  "./icon-384.png": 60421,
+  "./icon-512.png": 94995,
+  "./maskable-192.png": 12293,
+  "./maskable-512.png": 52861,
+  "./apple-touch-icon.png": 14983,
+  "./timestamp/": 432
+ }
+}

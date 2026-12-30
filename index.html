@@ -280,6 +280,12 @@ body.home::after{display:none}
 #inf[open],#inf[open]::backdrop{opacity:1;transform:none}
 @starting-style{#inf[open],#inf[open]::backdrop{opacity:0}#inf[open]{transform:translateY(14px) scale(.95)}}
 }
+/* Kad update dalam Tetapan */
+#updc .uh{display:flex;align-items:center;gap:10px}#updc .uh>div{flex:1;min-width:0}#updc .uh b{display:block;font-size:15px}#updc .uh small{display:block;font-size:12.5px;color:var(--mut)}
+#updc button{border-radius:999px;font-weight:700;font-size:13.5px;padding:10px 16px;white-space:nowrap}#updc #uchk{background:none;border:1.5px solid var(--ac);color:var(--ac)}
+#updc #ugo{width:100%;margin-top:12px;font-size:15px;padding:13px}#updc button:disabled{opacity:.55}
+#umsg{margin-top:10px;font-size:13.5px}#umsg ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}#umsg.er{color:var(--dng)}
+#ubar{height:6px;margin-top:12px;border-radius:9px;background:var(--bd);overflow:hidden}#ubar i{display:block;height:100%;width:0;background:var(--ac);transition:width .15s}
 /* Tema cerah (suis matahari di menu) */
 html.lt{color-scheme:light;--bg:#f3eee6;--card:rgba(255,255,255,.72);--cardov:#fff;--tx:#1c1a17;--mut:#57534b;--bd:rgba(60,48,36,.22);--ac:#2f6f4f;--acx:#fff;--dng:#b83224;--dngbg:rgba(192,57,43,.1);--dngbd:rgba(192,57,43,.4);--ring:rgba(245,190,20,.6);--inbg:rgba(255,255,255,.8);--inbd:rgba(47,111,79,.6);--info:rgba(47,111,79,.16);--glb:rgba(60,48,36,.22);--gl:linear-gradient(100deg,rgba(255,255,255,.92),rgba(255,255,255,.84));--t1:rgba(250,247,242,.66);--t2:rgba(244,239,231,.86);--tb:#f3eee6}
 html.lt select option,html.lt select optgroup{background-color:#fff!important}html.lt select option:checked{background-color:#2f6f4f!important;color:#fff!important}
@@ -314,7 +320,7 @@ html.lt #inf{background:#fff;color:#1c1a17;border-color:rgba(60,48,36,.2)}html.l
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TimeStamp v1.19</title>
+<title>TimeStamp v1.20</title>
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -586,7 +592,7 @@ addEventListener('pageshow',e=>{if(e.persisted)c.remove('ou','en','on')})})();
 </div>
 
 <div class="pg" id="pgt" hidden>
-<div class="navrow"><button class="bk" data-back aria-label="Kembali ke menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 class="ph">TETAPAN</h1><span class="ver">v1.19</span></div>
+<div class="navrow"><button class="bk" data-back aria-label="Kembali ke menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 class="ph">TETAPAN</h1><span class="ver">v1.20</span></div>
 <div class="card" id="cd1"><canvas id="pv" aria-label="Contoh cap pada gambar"></canvas><div class="note" style="text-align:center;margin:5px 0 0">Contoh. Tekan gambar untuk flip.</div><h2>Gaya bar</h2><div class="seg" id="gaya"><button data-v="hijau">Hijau</button><button data-v="glass">Glass</button><button data-v="hitam">Hitam</button><button data-v="putih">Putih</button><button data-v="tiada">Tanpa latar</button></div><h2>Data pada gambar</h2><div id="sws"></div></div>
 <div class="card" id="cd2"><h2>Masa Malaysia (GMT+8)</h2><div class="seg" id="tsrc"><button data-v="online">Online</button><button data-v="phone">Telefon</button></div><div class="note" id="tst"></div><h2>Simpanan</h2><div class="note" id="stg"></div></div>
 <div class="note" id="osm">Alamat dan peta perlu internet. Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--ac)">OpenStreetMap</a></div>
@@ -609,7 +615,7 @@ const EM=(()=>{try{return window.parent!==window&&parent.AQTS||null}catch(e){ret
 const history=EM?{get state(){return parent.history.state?.ts||null},get length(){return parent.history.length},back:()=>parent.history.back(),
   pushState:(s,_,u)=>parent.history.pushState({aq:1,ts:{...s,h:u||''}},''),replaceState:(s,_,u)=>{if(EM.on)parent.history.replaceState({aq:1,ts:{...s,h:u===undefined?location.hash:u}},'')}}:window.history;
 const location=EM?{get hash(){const h=EM.on&&parent.history.state?.ts?.h||'';return h==='#'?'':h},get protocol(){return parent.location.protocol},get pathname(){return parent.location.pathname},get href(){return parent.location.href}}:window.location;
-const $=i=>document.getElementById(i),VER='v1.19',KEY='ameemark1';
+const $=i=>document.getElementById(i),VER='v1.20',KEY='ameemark1';
 const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* ---------- tetapan ---------- */
 let S={cust:true,masa:true,lokasi:true,coord:true,peta:true,nota:true,logo:false,gaya:'hijau',frame:false,tsrc:'online',fcust:'',fnota:'',flok:'',cam:'environment'};
@@ -931,12 +937,12 @@ $('aq').hidden=!EM&&!/\/timestamp\/(index\.html)?$/i.test(location.pathname);
 const keAq=()=>{if(EM)return EM.close();const up=new URL('../',location.href).href;if(document.referrer.split(/[?#]/)[0].replace(/index\.html$/,'')===up&&!(history.state?.d>0)&&history.length>1)history.back();else location.replace(up)};
 $('aq').onclick=()=>{const c=document.documentElement.classList;if(c.contains('ou'))return;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return keAq();c.remove('en','on');c.add('ou');setTimeout(keAq,170);setTimeout(()=>c.remove('ou'),6000)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-back]');if(b)b.dataset.go?go(b.dataset.go):back()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(cur==='pgk'){stopCam();gps(false)}}else{sync();if(cur==='pgk'){startCam();gps(true)}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(cur==='pgk'){stopCam();gps(false)}}else{if(!EM||EM.on)sync();if(cur==='pgk'){startCam();gps(true)}}});
 setInterval(()=>{if(cur==='pgk')lay();else if(cur==='pgt')pv()},500);
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
 if(!history.state)history.replaceState({d:0},'');
-show();last();sync();
-if(EM){EM.enter=()=>{const c=document.documentElement.classList;c.remove('ou','en','on');last();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;c.add('en');requestAnimationFrame(()=>{c.add('on');setTimeout(()=>c.remove('en','on'),900)})};EM.ready()}
+show();last();if(!EM)sync();
+if(EM){EM.enter=()=>{sync();const c=document.documentElement.classList;c.remove('ou','en','on');last();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;c.add('en');requestAnimationFrame(()=>{c.add('on');setTimeout(()=>c.remove('en','on'),900)})};EM.ready()}
 if(!EM&&'serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 <%/script>
@@ -975,6 +981,7 @@ if(!EM&&'serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigat
 <div style="display:flex;gap:8px;margin:0 0 10px"><button id="expbtn" class="p" style="flex:1;font-weight:700">EXPORT HARGA</button><button id="impbtn" class="p" style="flex:1;font-weight:700">IMPORT HARGA</button></div>
 <input type="file" id="impfile" accept=".json,application/json" hidden>
 <div class="note" id="iemsg" style="text-align:center;margin:-4px 0 8px"></div>
+<div class="card" id="updc"><div class="uh"><div><b id="uver"></b><small id="ulast"></small></div><button type="button" id="uchk">CHECK UPDATE</button></div><div id="umsg" role="status" hidden></div><div id="ubar" hidden><i></i></div><button type="button" class="p" id="ugo" hidden>UPDATE SEKARANG</button></div>
 <div class="card"><div class="note" style="margin:0 0 6px">Harga dalam RM per sqft</div><fieldset id="setfs">
 <details style="margin-top:14px"><summary>Harga badan</summary><div id="pb"></div></details>
 <details style="margin-top:14px"><summary>Harga pintu</summary><div class="row" id="pd"></div>
@@ -1409,7 +1416,7 @@ $("sndgo").onclick=function(){if(CU==="rm")return;var dst=$("snddst").value;if(!
 var pt=dst.split(":"),o=(pt[0]==="i"?S.items:S.acc)[+pt[1]];if(!o){$("sndmsg").textContent="Sasaran tidak ditemui.";return}o[pt[2]]=fn(v/12);save();$("sndmsg").textContent="Dihantar: "+fn(v)+" inci (= "+fn(v/12)+" ft) ke "+$("snddst").options[$("snddst").selectedIndex].text+"."};
 CU=S.cu||"in";$("cunit").value=CU;$("cunit").onchange=function(){CU=this.value;S.cu=CU;save();$("sndmsg").textContent=CU==="rm"?"Pilih unit mm, cm, inci, ft atau m untuk menghantar ukuran ke Kiraan quotation.":"";showCalc()};
 renderMem();showCalc()}
-var APP_VER="v6.66";
+var APP_VER="v6.67";
 function pupdTxt(){var u=S.pupd,el=$("pupd");if(!el)return;if(!u||!u.t){el.innerHTML="Kemas kini harga terakhir: <b>Belum direkod</b>";return}
 var d=new Date(u.t),z=function(n){return("0"+n).slice(-2)};
 el.innerHTML="Kemas kini harga terakhir: <b>"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+", "+z(d.getHours())+":"+z(d.getMinutes())+"</b> ("+(u.m==="import"?"Import":u.m==="carta"?"Carta harga 30.11.2026":"Manual")+")"}
@@ -1609,7 +1616,7 @@ $("rev").insertBefore(hint([["Ctrl+P","print / PDF"],["Esc","tutup"]]),$("rev").
 if(pc()&&page()===1)foc($("lockbtn"),false,true);
 })();
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js").catch(function(){});addEventListener("load",function(){try{navigator.storage.persist().catch(function(){})}catch(e){}})}</script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){if(!navigator.serviceWorker.controller)navigator.serviceWorker.register("sw.js").catch(function(){});addEventListener("load",function(){try{navigator.storage.persist().catch(function(){})}catch(e){}})}</script>
 <script>
 /* Butang Back Android: Final Review / amaran -> halaman -> menu -> keluar */
 (function(){
@@ -1764,6 +1771,41 @@ function fit(){if(p.hidden)return;var W=innerWidth,H=innerHeight,k=Math.max(W/12
 e.style.setProperty("--gx",(W-w)/2-x+"px");e.style.setProperty("--gy",(H-h)/2-y+"px");e.style.setProperty("--gw",w+"px "+h+"px")})}
 fit();addEventListener("resize",fit);addEventListener("load",fit);
 new MutationObserver(fit).observe(p,{attributes:true,attributeFilter:["hidden"]})})();
+</script>
+<script>
+/* CHECK UPDATE / UPDATE: app tidak menyemak atau memuat turun sendiri. Hanya bila butang ini ditekan */
+(function(){var chk=$("uchk"),go=$("ugo"),msg=$("umsg"),bar=$("ubar"),info=null,busy=false,K="aq_semak";
+function say(t,er){msg.hidden=!t;msg.className=er?"er":"";msg.textContent=t||""}
+function last(){var t=0;try{t=+localStorage.getItem(K)}catch(e){}$("ulast").textContent=t?"Semakan terakhir: "+new Date(t).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Belum pernah disemak"}
+function baru(a,b){a=a.replace("v","").split(".");b=b.replace("v","").split(".");for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0}return false}
+function had(p,ms){return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error("lama"))},ms)})])}
+$("uver").textContent="Versi app "+APP_VER;last();
+try{var ok=sessionStorage.getItem("aq_up");sessionStorage.removeItem("aq_up");if(ok===APP_VER)say("\u2713 Update berjaya. Anda guna "+APP_VER+".")}catch(e){}
+chk.onclick=function(){if(busy)return;if(location.protocol==="file:"){say("Check update hanya berfungsi dalam app, bukan fail HTML.",1);return}
+busy=true;chk.disabled=true;go.hidden=true;info=null;say("Sedang menyemak...");
+had(fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}),15000).then(function(j){
+try{localStorage.setItem(K,Date.now())}catch(e){}last();
+if(!baru(j.v,APP_VER)){say("\u2713 Anda sudah guna versi terkini.");return}
+info=j;var n=0;for(var f in j.files)if(f!=="./")n+=j.files[f];say("Versi baru "+j.v+" sedia ("+(n/1048576).toFixed(1)+" MB)");
+var u=document.createElement("ul");(j.info||[]).forEach(function(t){var l=document.createElement("li");l.textContent=t;u.appendChild(l)});msg.appendChild(u);go.hidden=false
+}).catch(function(){say("Tidak dapat menyemak. Pastikan ada internet dan cuba lagi.",1)}).then(function(){busy=false;chk.disabled=false})};
+/* Muat turun semua fail dahulu, sahkan, baru tukar versi. Jika gagal, versi sekarang kekal */
+go.onclick=function(){if(busy||!info)return;if(!("caches" in window)){location.reload();return}
+busy=true;chk.disabled=go.disabled=true;bar.hidden=false;var j=info,nm="ameequot-"+j.v,L=Object.keys(j.files).filter(function(f){return f!=="./"}),tot=0,got=0,simpan=[];L.forEach(function(f){tot+=j.files[f]});
+function maju(n){got+=n;var p=Math.min(99,Math.round(got/tot*100));bar.firstChild.style.width=p+"%";say("Memuat turun "+j.v+"... "+p+"%")}maju(0);
+function satu(i){if(i>=L.length)return Promise.resolve();var f=L[i];
+return had(fetch(f+"?t="+Date.now(),{cache:"no-store"}),30000).then(function(r){if(!r.ok)throw 0;var h={"Content-Type":r.headers.get("Content-Type")||""};
+if(!r.body||!r.body.getReader)return r.blob().then(function(b){maju(b.size);return new Response(b,{headers:h})});
+var rd=r.body.getReader(),P=[];return (function lagi(){return had(rd.read(),30000).then(function(x){if(x.done)return new Response(new Blob(P),{headers:h});P.push(x.value);maju(x.value.length);return lagi()})})()})
+.then(function(r){if(f!=="./index.html"){simpan.push([f,r]);return}
+return r.clone().text().then(function(t){if(t.indexOf('APP_VER="'+j.v+'"')<0)throw new Error("belum");simpan.push(["./",r.clone()],[f,r])})}).then(function(){return satu(i+1)})}
+satu(0).then(function(){return caches.open(nm)}).then(function(c){return Promise.all(simpan.map(function(x){return c.put(x[0],x[1])}))})
+.then(function(){return caches.open("ameequot-meta")}).then(function(m){return m.put("./aktif",new Response(nm))})
+.then(function(){var c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage({aktif:nm});return caches.keys()})
+.then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("ameequot-")===0&&x!==nm&&x!=="ameequot-meta"}).map(function(x){return caches.delete(x)}))})
+.then(function(){bar.firstChild.style.width="100%";say("Siap. Membuka "+j.v+"...");save();try{sessionStorage.setItem("aq_pg","1");sessionStorage.setItem("aq_up",j.v)}catch(e){}setTimeout(function(){location.reload()},500)})
+.catch(function(e){busy=false;chk.disabled=go.disabled=false;bar.hidden=true;say(e&&e.message==="belum"?"Versi baru masih disebarkan oleh server. Cuba lagi dalam beberapa minit.":"Update tidak berjaya. "+APP_VER+" masih boleh diguna. Semak internet dan cuba lagi.",1)})}
+})();
 </script>
 </body>
 </html>
