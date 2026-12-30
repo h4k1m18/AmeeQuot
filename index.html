@@ -829,7 +829,7 @@ if(!EM&&'serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigat
 <details style="margin-top:14px"><summary>Harga rak kasut</summary><div class="row" id="prk"></div></details>
 <details style="margin-top:14px"><summary>Harga konsol TV</summary><div class="note">Standard, medium, premium: RM x panjang x tinggi. Letak lantai: RM x panjang.</div><div class="row" id="pkn"></div></details>
 <details style="margin-top:14px"><summary>Harga top kabinet</summary><div class="note">HPL, granite, quartz, marmo: RM per sqft (x tinggi x panjang kabinet bawah). Sintered Stone (Taj Mahal): RM x panjang (ft), harga sama untuk kabinet bawah dan bar kaunter.</div><div class="row" id="pts"></div></details>
-<details style="margin-top:14px"><summary>Harga top bar kaunter</summary><div class="note">RM x panjang (feet run), depth 24 inci. Sintered Stone ikut harga dalam Harga top kabinet.</div><div class="row" id="ptf"></div></details>
+<details style="margin-top:14px"><summary>Harga top bar kaunter</summary><div class="note">RM x panjang (feet run), depth 24 inci. HPL sudah termasuk dalam harga bar. Sintered Stone ikut harga dalam Harga top kabinet.</div><div class="row" id="ptf"></div></details>
 <details style="margin-top:14px"><summary>Harga bar / meja</summary><div class="note">Bar kaunter: RM x tinggi x panjang (ikut layer, depth, tag). Meja kopi: RM x panjang.</div><div class="row" id="pbr"></div><div class="row" id="pmk"></div><div class="note" style="margin-top:8px">Tiang dan lipat (meja kopi sahaja)</div><div class="row" id="pmt"></div></details>
 <details style="margin-top:14px"><summary>Harga meja belajar</summary><div class="note">RM x panjang.</div><div class="row" id="pmbj"></div><div class="note" style="margin-top:8px">Tiang dan lipat</div><div class="row" id="pmbt"></div></details>
 <details style="margin-top:14px"><summary>Harga kabinet buku</summary><div class="note">Sistem sama dengan almari barang (swing sahaja).</div><div class="row" id="pkb"></div></details>
@@ -978,7 +978,7 @@ function updCv(t){var sl=t.parentNode.querySelector("select"),n=t.parentNode.nex
 function dsc(it){if(it.p===16)return xdsc(it);var p=it.p,a=[],ln=p===5?"ft":uu(it,"lu");
 if(p===1)a.push(CAP[it.ct||0]);
 else if(p===10)a.push(KON[it.kt||0]);
-else if(p===11){a.push(BRL[it.ly||0]+", depth "+BRD[it.bd||0]+" (tag "+(it.tag===1?"orange":"pink")+")");if(it.tt>0)a.push("Top: "+TOPN[it.tt-1]+(topX(it)&&num(it.tx)>0?", depth "+BRD[it.bd]:""))}
+else if(p===11){a.push(BRL[it.ly||0]+", depth "+BRD[it.bd||0]+" (tag "+(it.tag===1?"orange":"pink")+")");a.push("Top: "+TOPN[it.tt>1?it.tt-1:0]+(topX(it)&&num(it.tx)>0?", depth "+BRD[it.bd]:""))}
 else if(isMeja(p)){a.push(MKW[it.mw||0]+" (tag "+(it.tag===1?"orange":"pink")+")");var tn=gv(it.tg)+1;a.push("Tiang: "+(tn>0?tn+" pc":"Tiada"));if(tn>0&&(it.mw||0)<2)a.push("Lipat: "+(it.lp===1?"Ya":"Tidak"))}
 else if(p===13)a.push(qnm(KATIL[it.kk||0]));
 else if(isAlm(p)){a.push("Jenis bahan: "+ALM[atx(it)]);var ad=gv(it.ad);a.push("Bahan badan: "+BAHAN[almB(it)]);
@@ -1052,9 +1052,9 @@ function isHPL(i){return i>=0&&PINTU[i].indexOf("HPL")>=0}
 var TOPN=["HPL","Granite","Quartz stone","Marmo grande","Sintered Stone (Taj Mahal)"];
 var TOPL=[0,0,0,0,1];/* 1 = RM x panjang sahaja */
 var PORD=[0,1,7,2,4,5,3,15,8,9,10,11,12,14,13,16];
-/* top bar kaunter: feet run (S.tf), had depth 24 inci; lebih = caj sendiri (it.tx) */
-function topP(it){return it.p===11&&it.tt<5?S.tf[it.tt-1]:S.ts[it.tt-1]}
-function topX(it){return it.p===11&&it.tt>0&&(it.bd||0)>0}
+/* top bar kaunter: HPL default, termasuk dalam harga bar (RM0). Lain: feet run (S.tf), had depth 24 inci; lebih = caj sendiri (it.tx) */
+function topP(it){return it.p===11&&!(it.tt>1)?0:it.p===11&&it.tt<5?S.tf[it.tt-1]:S.ts[it.tt-1]}
+function topX(it){return it.p===11&&it.tt>1&&(it.bd||0)>0}
 var KON=["Konsol standard (BD + konsol)","Konsol medium (BD + konsol + almari hiasan)","Konsol premium (BD + konsol + almari hiasan tepi + atas)","Konsol letak lantai (std tinggi 24 inci)"];
 var SRC=["Facebook","WhatsApp","TikTok","Instagram","Lain-lain"];
 function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
@@ -1135,7 +1135,7 @@ if(p===16){if(!String(it.cn||"").trim())R.push("Nama produk belum diisi");if(!(n
 else if(p===1)z(CAP[it.ct||0],S.cap[it.ct||0]);
 else if(isAlm(p))z(ALM[atx(it)],(p===3?S.alm:p===15?S.kb:p===8?S.alb:S.rk)[it.at||0]);
 else if(p===10)z("Konsol",S.kon[it.kt||0]);
-else if(p===11){z("Bar",S.bar[(it.ly||0)*6+(it.bd||0)*2+(it.tag||0)]);if(it.tt>0){z("Top ("+TOPN[it.tt-1]+")",topP(it));if(topX(it)&&!(num(it.tx)>0))R.push("Caj tambahan top (depth "+BRD[it.bd]+") belum diisi")}}
+else if(p===11){z("Bar",S.bar[(it.ly||0)*6+(it.bd||0)*2+(it.tag||0)]);if(it.tt>1){z("Top ("+TOPN[it.tt-1]+")",topP(it));if(topX(it)&&!(num(it.tx)>0))R.push("Caj tambahan top (depth "+BRD[it.bd]+") belum diisi")}}
 else if(isMeja(p)){z("Meja",mejaP(it)[(it.mw||0)*2+(it.tag||0)]);if(gv(it.tg)>=0){z("Tiang",mejaT(it)[(it.mw||0)>=2?1:0]);if((it.mw||0)<2&&it.lp===1)z("Lipat",mejaT(it)[2])}}
 else if(p===13){if(!(+S.kat[it.kk||0]>0))R.push(it.kk===6?"Murphy bed: harga akan diberitahu (RM0)":"Katil: harga RM0")}
 else{var b=p!==7&&it.body>=0,d=it.door>=0;if(p===5&&!(it.ft>=0))R.push("Jenis unit belum dipilih");if(!b&&!d)R.push(p===7?"Pintu belum dipilih":"Badan dan pintu belum dipilih");
@@ -1175,7 +1175,8 @@ else mid='<div class="row"><div>'+(it.p===7?'<label>Bahan badan</label>'+fixedSe
 +'<div><label>Depth badan</label>'+(it.p===0?fixedSel("12 inci"):it.p===7?fixedSel("Tiada"):(it.p===4||it.p===5)?'<select'+d+'"sz"><option value="0"'+(it.sz!==2?" selected":"")+'>12 inci</option><option value="2"'+(it.sz===2?" selected":"")+'>24 inci'+(it.p===4?" (Microwave/Oven built-in)":"")+'</option></select>':'<select'+d+'"sz">'+opts(BSIZE,it.sz,false)+'</select>')+'</div></div>'
 +((it.p===5&&!(it.ft>=0))?'<div class="note" style="margin-top:10px">Pilih jenis unit dahulu untuk pilih bahan pintu.</div>':(wlab("Bahan pintu",it.door<0)+'<select'+wcls(it.door<0)+d+'"door">'+opts(PINTU,it.door,true)+'</select>'+wnote(it.door<0)
 +(isHPL(it.door)?'<label>Tag harga HPL</label>'+tagRb(i,["Pink","Orange (+RM"+S.hplx+"/sqft)"],it.tag||0)+'':'')+doorPill(it)));
-if(it.p===2||it.p===11)mid+='<label>'+(it.p===11?'Top bar':'Top (counter top)')+'</label><select'+wcls(!(it.tt>0))+d+'"tt">'+opts(TOPN,it.tt>0?it.tt-1:-1,true)+'</select>'+wnote(!(it.tt>0))+(it.tt>0?pill(TOPN[it.tt-1],topP(it),it.p===11||TOPL[it.tt-1]?XL:XTL)+(topX(it)?'<label>Caj tambahan top, depth '+BRD[it.bd]+' (RM x panjang)</label><input type="number" inputmode="decimal" step="any" min="0" placeholder="RM"'+d+'"tx" value="'+(it.tx||"")+'"><div class="note">Harga top bar untuk depth 24 inci sahaja. Lebih dari itu, masukkan caj sekaki. Kiraan: caj x panjang x kuantiti.</div>':''):'');
+if(it.p===2)mid+='<label>Top (counter top)</label><select'+wcls(!(it.tt>0))+d+'"tt">'+opts(TOPN,it.tt>0?it.tt-1:-1,true)+'</select>'+wnote(!(it.tt>0))+(it.tt>0?pill(TOPN[it.tt-1],topP(it),TOPL[it.tt-1]?XL:XTL):'');
+if(it.p===11)mid+='<label>Top bar</label><select'+d+'"tt">'+opts(TOPN,it.tt>1?it.tt-1:0,false)+'</select>'+(it.tt>1?pill(TOPN[it.tt-1],topP(it),XL):'<div class="ind">HPL \u00b7 termasuk dalam harga bar</div>')+(topX(it)?'<label>Caj tambahan top, depth '+BRD[it.bd]+' (RM x panjang)</label><input type="number" inputmode="decimal" step="any" min="0" placeholder="RM"'+d+'"tx" value="'+(it.tx||"")+'"><div class="note">Harga top bar untuk depth 24 inci sahaja. Lebih dari itu, masukkan caj sekaki. Kiraan: caj x panjang x kuantiti.</div>':'');
 if(it.p===5)mid='<label>Jenis unit</label><select'+wcls(!(it.ft>=0))+d+'"ft">'+opts(["Atas sahaja","Housing"],it.ft>=0?it.ft:-1,true)+'</select>'+wnote(!(it.ft>=0))+mid;
 if(it.p===5&&it.ft===1)mid+='<label>Dinding tepi</label><div class="row"><select'+d+'"dn">'+opts(["1 pc","2 pc"],it.dn>0?it.dn-1:-1,true)+'</select><select'+d+'"dm">'+opts(["Wood","Aluminium"],it.dm||0,false)+'</select></div>'+(it.dn>0?pill('Dinding tepi '+it.dn+' pc '+["Wood","Aluminium"][it.dm||0],S.a[PARA[it.dm||0]],' x tinggi (ft) x '+it.dn+' pc'):'')
 +(it.dn>0?'<label>Tinggi dinding tepi</label><div class="u"><input type="number" inputmode="decimal" step="any"'+d+'"dh" value="'+(it.dh||"")+'"><span class="ut">'+UT()+'</span></div>':'');
@@ -1251,7 +1252,7 @@ $("sndgo").onclick=function(){if(CU==="rm")return;var dst=$("snddst").value;if(!
 var pt=dst.split(":"),o=(pt[0]==="i"?S.items:S.acc)[+pt[1]];if(!o){$("sndmsg").textContent="Sasaran tidak ditemui.";return}o[pt[2]]=fn(v/12);save();$("sndmsg").textContent="Dihantar: "+fn(v)+" inci (= "+fn(v/12)+" ft) ke "+$("snddst").options[$("snddst").selectedIndex].text+"."};
 CU=S.cu||"in";$("cunit").value=CU;$("cunit").onchange=function(){CU=this.value;S.cu=CU;save();$("sndmsg").textContent=CU==="rm"?"Pilih unit mm, cm, inci, ft atau m untuk menghantar ukuran ke Kiraan quotation.":"";showCalc()};
 renderMem();showCalc()}
-var APP_VER="v6.52";
+var APP_VER="v6.53";
 function pupdTxt(){var u=S.pupd,el=$("pupd");if(!el)return;if(!u||!u.t){el.innerHTML="Kemas kini harga terakhir: <b>Belum direkod</b>";return}
 var d=new Date(u.t),z=function(n){return("0"+n).slice(-2)};
 el.innerHTML="Kemas kini harga terakhir: <b>"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+", "+z(d.getHours())+":"+z(d.getMinutes())+"</b> ("+(u.m==="import"?"Import":u.m==="carta"?"Carta harga 30.11.2026":"Manual")+")"}
@@ -1296,7 +1297,7 @@ $(box).oninput=function(e){var t=e.target;arr[+t.getAttribute("data-n")]=num(t.v
 BAHAN.forEach(function(d,di){h+='<div><label>'+d+'</label><input type="text" inputmode="decimal" autocomplete="off" placeholder="RM / sqft" data-m="'+mi+'" data-n="'+di+'" value="'+(S.b[mi][di]||"")+'"></div>'});h+='</div>'});
 h+='<div style="margin-top:6px;font-size:14px">Unit berdiri &amp; atas peti ais (semua depth)</div><div class="row">';BAHAN_UB.forEach(function(d,di){h+='<div><label>'+d+'</label><input type="text" inputmode="decimal" autocomplete="off" placeholder="RM / sqft" data-ub="'+di+'" value="'+(S.ub[di]||"")+'"></div>'});h+='</div>';
 $("pb").innerHTML=h;$("pb").oninput=function(e){var t=e.target,u=t.getAttribute("data-ub");if(u!==null){S.ub[+u]=num(t.value)}else{S.b[+t.getAttribute("data-m")][+t.getAttribute("data-n")]=num(t.value)}save();totals()}})();
-mk("pd",PINTU,S.d);mk("pc",CAP,S.cap);mk("pal",ALM,S.alm);mk("pab",ALM,S.alb);mk("prk",ALM.slice(2),S.rk);mk("pkn",KON,S.kon);$("phx").value=S.hplx;$("phx").oninput=function(){S.hplx=num(this.value);save();render()};mk("pts",TOPN.map(function(t,i){return t+(TOPL[i]?" (x panjang)":"")}),S.ts);mk("ptf",TOPN.slice(0,4).map(function(t){return t+" (x panjang)"}),S.tf);mk("pbr",BRN,S.bar);mk("pmk",["Meja kopi 24 inci (pink)","Meja kopi 24 inci (orange)","Meja kopi 30 inci (pink)","Meja kopi 30 inci (orange)","Meja kopi 36 inci (pink)","Meja kopi 36 inci (orange)","Meja kopi 2 layer 36 inci (pink)","Meja kopi 2 layer 36 inci (orange)"],S.mk);mk("pkt",KATIL,S.kat);mk("pmbj",["Meja belajar 24 inci (pink)","Meja belajar 24 inci (orange)","Meja belajar 30 inci (pink)","Meja belajar 30 inci (orange)","Meja belajar 36 inci (pink)","Meja belajar 36 inci (orange)","Meja belajar 2 layer 36 inci (pink)","Meja belajar 2 layer 36 inci (orange)"],S.mbj);mk("pmbt",["Tiang meja 24/30 inci (1 pc)","Tiang meja 36 inci / 2 layer (1 pc)","Lipat (lebar 24/30 inci)"],S.mbt);mk("pkb",ALM,S.kb);mk("pmt",["Tiang meja 24/30 inci (1 pc)","Tiang meja 36 inci / 2 layer (1 pc)","Lipat (lebar 24/30 inci)"],S.mt);$("psl").value=S.slx||0;$("psl").oninput=function(){S.slx=num(this.value);save();render()};
+mk("pd",PINTU,S.d);mk("pc",CAP,S.cap);mk("pal",ALM,S.alm);mk("pab",ALM,S.alb);mk("prk",ALM.slice(2),S.rk);mk("pkn",KON,S.kon);$("phx").value=S.hplx;$("phx").oninput=function(){S.hplx=num(this.value);save();render()};mk("pts",TOPN.map(function(t,i){return t+(TOPL[i]?" (x panjang)":"")}),S.ts);mk("ptf",TOPN.slice(0,4).map(function(t){return t+" (x panjang)"}),S.tf);$("ptf").firstElementChild.remove();mk("pbr",BRN,S.bar);mk("pmk",["Meja kopi 24 inci (pink)","Meja kopi 24 inci (orange)","Meja kopi 30 inci (pink)","Meja kopi 30 inci (orange)","Meja kopi 36 inci (pink)","Meja kopi 36 inci (orange)","Meja kopi 2 layer 36 inci (pink)","Meja kopi 2 layer 36 inci (orange)"],S.mk);mk("pkt",KATIL,S.kat);mk("pmbj",["Meja belajar 24 inci (pink)","Meja belajar 24 inci (orange)","Meja belajar 30 inci (pink)","Meja belajar 30 inci (orange)","Meja belajar 36 inci (pink)","Meja belajar 36 inci (orange)","Meja belajar 2 layer 36 inci (pink)","Meja belajar 2 layer 36 inci (orange)"],S.mbj);mk("pmbt",["Tiang meja 24/30 inci (1 pc)","Tiang meja 36 inci / 2 layer (1 pc)","Lipat (lebar 24/30 inci)"],S.mbt);mk("pkb",ALM,S.kb);mk("pmt",["Tiang meja 24/30 inci (1 pc)","Tiang meja 36 inci / 2 layer (1 pc)","Lipat (lebar 24/30 inci)"],S.mt);$("psl").value=S.slx||0;$("psl").oninput=function(){S.slx=num(this.value);save();render()};
 $("add").onclick=function(){S.items.push({p:0,body:-1,sz:0,door:-1,h:"",l:"",q:1});save();render()};
 $("items").addEventListener("input",function(e){var t=e.target,ps=t.getAttribute("data-ps");
 if(ps!==null){var it=S.items[ps],m=prodMatch(t.value);it.ps=t.value;if(m.length&&m.indexOf(it.p)<0){it.p=m[0];fixProd(it)}save();render();var el=document.querySelector('[data-ps="'+ps+'"]');if(el){el.focus();var n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}return}
