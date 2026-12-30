@@ -280,12 +280,15 @@ body.home::after{display:none}
 #inf[open],#inf[open]::backdrop{opacity:1;transform:none}
 @starting-style{#inf[open],#inf[open]::backdrop{opacity:0}#inf[open]{transform:translateY(14px) scale(.95)}}
 }
-/* Kad update dalam Tetapan */
-#updc .uh{display:flex;align-items:center;gap:10px}#updc .uh>div{flex:1;min-width:0}#updc .uh b{display:block;font-size:15px}#updc .uh small{display:block;font-size:12.5px;color:var(--mut)}
-#updc button{border-radius:999px;font-weight:700;font-size:13.5px;padding:10px 16px;white-space:nowrap}#updc #uchk{background:none;border:1.5px solid var(--ac);color:var(--ac)}
-#updc #ugo{width:100%;margin-top:12px;font-size:15px;padding:13px}#updc button:disabled{opacity:.55}
-#umsg{margin-top:10px;font-size:13.5px}#umsg ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}#umsg.er{color:var(--dng)}
-#ubar{height:6px;margin-top:12px;border-radius:9px;background:var(--bd);overflow:hidden}#ubar i{display:block;height:100%;width:0;background:var(--ac);transition:width .15s}
+/* Kad update dalam Tetapan dan kotak info */
+#gbtn.ada::after{content:"";position:absolute;right:7px;top:7px;width:12px;height:12px;border-radius:50%;background:#e5322d;border:2px solid #fff}
+#inf .updc{border-top:1px solid rgba(255,255,255,.14);padding:12px 0}#inf .updc .uh b{font-size:14.5px;color:inherit}#inf .updc .uchk{width:auto;margin:0;background:none;color:var(--ac);border-color:var(--ac)}
+html.lt #inf .updc{border-color:rgba(60,48,36,.16)}html.lt #inf .updc .uchk{background:none;color:#2f6f4f}
+.updc .uh{display:flex;align-items:center;gap:10px}.updc .uh>div{flex:1;min-width:0}.updc .uh b{display:block;font-size:15px}.updc .uh small{display:block;font-size:12.5px;color:var(--mut)}
+.updc button{border-radius:999px;font-weight:700;font-size:13.5px;padding:10px 16px;white-space:nowrap}.updc .uchk{background:none;border:1.5px solid var(--ac);color:var(--ac)}
+.updc .ugo{width:100%;margin-top:12px;font-size:15px;padding:13px}.updc button:disabled{opacity:.55}
+.umsg{margin-top:10px;font-size:13.5px}.umsg ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}.umsg.er{color:var(--dng)}
+.ubar{height:6px;margin-top:12px;border-radius:9px;background:var(--bd);overflow:hidden}.ubar i{display:block;height:100%;width:0;background:var(--ac);transition:width .15s}
 /* Tema cerah (suis matahari di menu) */
 html.lt{color-scheme:light;--bg:#f3eee6;--card:rgba(255,255,255,.72);--cardov:#fff;--tx:#1c1a17;--mut:#57534b;--bd:rgba(60,48,36,.22);--ac:#2f6f4f;--acx:#fff;--dng:#b83224;--dngbg:rgba(192,57,43,.1);--dngbd:rgba(192,57,43,.4);--ring:rgba(245,190,20,.6);--inbg:rgba(255,255,255,.8);--inbd:rgba(47,111,79,.6);--info:rgba(47,111,79,.16);--glb:rgba(60,48,36,.22);--gl:linear-gradient(100deg,rgba(255,255,255,.92),rgba(255,255,255,.84));--t1:rgba(250,247,242,.66);--t2:rgba(244,239,231,.86);--tb:#f3eee6}
 html.lt select option,html.lt select optgroup{background-color:#fff!important}html.lt select option:checked{background-color:#2f6f4f!important;color:#fff!important}
@@ -981,7 +984,7 @@ if(!EM&&'serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigat
 <div style="display:flex;gap:8px;margin:0 0 10px"><button id="expbtn" class="p" style="flex:1;font-weight:700">EXPORT HARGA</button><button id="impbtn" class="p" style="flex:1;font-weight:700">IMPORT HARGA</button></div>
 <input type="file" id="impfile" accept=".json,application/json" hidden>
 <div class="note" id="iemsg" style="text-align:center;margin:-4px 0 8px"></div>
-<div class="card" id="updc"><div class="uh"><div><b id="uver"></b><small id="ulast"></small></div><button type="button" id="uchk">CHECK UPDATE</button></div><div id="umsg" role="status" hidden></div><div id="ubar" hidden><i></i></div><button type="button" class="p" id="ugo" hidden>UPDATE SEKARANG</button></div>
+<div class="card updc"><div class="uh"><div><b class="uver"></b><small class="ulast"></small></div><button type="button" class="uchk">CHECK UPDATE</button></div><div class="umsg" role="status" hidden></div><div class="ubar" hidden><i></i></div><button type="button" class="p ugo" hidden>UPDATE SEKARANG</button></div>
 <div class="card"><div class="note" style="margin:0 0 6px">Harga dalam RM per sqft</div><fieldset id="setfs">
 <details style="margin-top:14px"><summary>Harga badan</summary><div id="pb"></div></details>
 <details style="margin-top:14px"><summary>Harga pintu</summary><div class="row" id="pd"></div>
@@ -1416,7 +1419,7 @@ $("sndgo").onclick=function(){if(CU==="rm")return;var dst=$("snddst").value;if(!
 var pt=dst.split(":"),o=(pt[0]==="i"?S.items:S.acc)[+pt[1]];if(!o){$("sndmsg").textContent="Sasaran tidak ditemui.";return}o[pt[2]]=fn(v/12);save();$("sndmsg").textContent="Dihantar: "+fn(v)+" inci (= "+fn(v/12)+" ft) ke "+$("snddst").options[$("snddst").selectedIndex].text+"."};
 CU=S.cu||"in";$("cunit").value=CU;$("cunit").onchange=function(){CU=this.value;S.cu=CU;save();$("sndmsg").textContent=CU==="rm"?"Pilih unit mm, cm, inci, ft atau m untuk menghantar ukuran ke Kiraan quotation.":"";showCalc()};
 renderMem();showCalc()}
-var APP_VER="v6.67";
+var APP_VER="v6.68";
 function pupdTxt(){var u=S.pupd,el=$("pupd");if(!el)return;if(!u||!u.t){el.innerHTML="Kemas kini harga terakhir: <b>Belum direkod</b>";return}
 var d=new Date(u.t),z=function(n){return("0"+n).slice(-2)};
 el.innerHTML="Kemas kini harga terakhir: <b>"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+", "+z(d.getHours())+":"+z(d.getMinutes())+"</b> ("+(u.m==="import"?"Import":u.m==="carta"?"Carta harga 30.11.2026":"Manual")+")"}
@@ -1726,7 +1729,7 @@ if(location.hash==="#sitevisit"){history.replaceState(history.state,"",location.
 else addEventListener("load",function(){setTimeout(mk,1200)});
 })();
 </script>
-<dialog id="inf" aria-labelledby="inft"><h2 id="inft">Amee<span>Quot</span></h2><p><b>Versi</b><span id="infv"></span></p><p><b>Harga</b><span id="infh"></span></p><p><b>Syarikat</b>AmeeKitchen, Your Cabinet Solution</p><p><b>Kegunaan</b>Office use only</p><button type="button" id="infx">Tutup</button></dialog>
+<dialog id="inf" aria-labelledby="inft"><h2 id="inft">Amee<span>Quot</span></h2><div class="updc"><div class="uh"><div><b class="uver"></b><small class="ulast"></small></div><button type="button" class="uchk">CHECK UPDATE</button></div><div class="umsg" role="status" hidden></div><div class="ubar" hidden><i></i></div><button type="button" class="p ugo" hidden>UPDATE SEKARANG</button></div><p><b>Harga</b><span id="infh"></span></p><p><b>Syarikat</b>AmeeKitchen, Your Cabinet Solution</p><p><b>Kegunaan</b>Office use only</p><button type="button" id="infx">Tutup</button></dialog>
 <script>
 /* Ikon atas menu: maklumat aplikasi dan tetapan harga */
 (function(){var d=$("inf");
@@ -1737,7 +1740,7 @@ var v=D.startViewTransition(tukar);v.ready.catch(function(){});v.finished.then(f
 function tukar(){var H=document.documentElement,c=H.classList.toggle("lt");try{localStorage.setItem("aq_tema",c?"cerah":"gelap")}catch(e){}
 try{var w=$("lamf").contentDocument;if(w)w.documentElement.classList.toggle("lt",c)}catch(e){}}
 $("gbtn").onclick=function(){$("hb1").click()};
-$("ibtn").onclick=function(){if(!d.showModal)return;$("infv").textContent=APP_VER;$("infh").textContent=$("pupd").textContent||"Tiada rekod";d.showModal()};
+$("ibtn").onclick=function(){if(!d.showModal)return;$("infh").textContent=$("pupd").textContent||"Tiada rekod";d.showModal()};
 $("infx").onclick=function(){d.close()};
 d.addEventListener("click",function(e){if(e.target===d)d.close()});
 d.addEventListener("keydown",function(e){e.stopPropagation()})})();
@@ -1773,38 +1776,48 @@ fit();addEventListener("resize",fit);addEventListener("load",fit);
 new MutationObserver(fit).observe(p,{attributes:true,attributeFilter:["hidden"]})})();
 </script>
 <script>
-/* CHECK UPDATE / UPDATE: app tidak menyemak atau memuat turun sendiri. Hanya bila butang ini ditekan */
-(function(){var chk=$("uchk"),go=$("ugo"),msg=$("umsg"),bar=$("ubar"),info=null,busy=false,K="aq_semak";
-function say(t,er){msg.hidden=!t;msg.className=er?"er":"";msg.textContent=t||""}
-function last(){var t=0;try{t=+localStorage.getItem(K)}catch(e){}$("ulast").textContent=t?"Semakan terakhir: "+new Date(t).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Belum pernah disemak"}
+/* CHECK UPDATE / UPDATE. Semakan sendiri sekali sehari sahaja (version.json, kira-kira 1 KB), untuk tanda merah pada gear.
+   Muat turun hanya bila UPDATE SEKARANG ditekan */
+(function(){var V=[].slice.call(document.querySelectorAll(".updc")),info=null,busy=false,K="aq_semak",N="aq_baru";
+function tiap(c,f){V.forEach(function(v){f(v.querySelector(c))})}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function say(t,er,L){tiap(".umsg",function(m){m.hidden=!t;m.className="umsg"+(er?" er":"");m.textContent=t||"";if(L&&L.length){var u=document.createElement("ul");L.forEach(function(x){var l=document.createElement("li");l.textContent=x;u.appendChild(l)});m.appendChild(u)}})}
+function kunci(a,b){tiap(".uchk",function(x){x.disabled=a});tiap(".ugo",function(x){x.disabled=a;if(b!=null)x.hidden=!b})}
+function last(){var t=+get(K)||0;t=t?"Semakan terakhir: "+new Date(t).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Belum pernah disemak";tiap(".ulast",function(x){x.textContent=t})}
 function baru(a,b){a=a.replace("v","").split(".");b=b.replace("v","").split(".");for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0}return false}
 function had(p,ms){return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error("lama"))},ms)})])}
-$("uver").textContent="Versi app "+APP_VER;last();
-try{var ok=sessionStorage.getItem("aq_up");sessionStorage.removeItem("aq_up");if(ok===APP_VER)say("\u2713 Update berjaya. Anda guna "+APP_VER+".")}catch(e){}
-chk.onclick=function(){if(busy)return;if(location.protocol==="file:"){say("Check update hanya berfungsi dalam app, bukan fail HTML.",1);return}
-busy=true;chk.disabled=true;go.hidden=true;info=null;say("Sedang menyemak...");
-had(fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}),15000).then(function(j){
-try{localStorage.setItem(K,Date.now())}catch(e){}last();
-if(!baru(j.v,APP_VER)){say("\u2713 Anda sudah guna versi terkini.");return}
-info=j;var n=0;for(var f in j.files)if(f!=="./")n+=j.files[f];say("Versi baru "+j.v+" sedia ("+(n/1048576).toFixed(1)+" MB)");
-var u=document.createElement("ul");(j.info||[]).forEach(function(t){var l=document.createElement("li");l.textContent=t;u.appendChild(l)});msg.appendChild(u);go.hidden=false
-}).catch(function(){say("Tidak dapat menyemak. Pastikan ada internet dan cuba lagi.",1)}).then(function(){busy=false;chk.disabled=false})};
+function ambil(){return had(fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}),15000).then(function(j){set(K,Date.now());last();
+if(baru(j.v,APP_VER)){info=j;set(N,JSON.stringify(j))}else{info=null;set(N,null)}tanda();return j})}
+function tanda(){var g=$("gbtn"),a=!!info;g.classList.toggle("ada",a);g.setAttribute("aria-label",a?"Tetapan harga, ada versi baru":"Tetapan harga")}
+function papar(){if(!info)return;var n=0;for(var f in info.files)if(f!=="./")n+=info.files[f];say("Versi baru "+info.v+" sedia ("+(n/1048576).toFixed(1)+" MB)",0,info.info);kunci(false,true)}
+tiap(".uver",function(x){x.textContent="Versi app "+APP_VER});last();
+try{info=JSON.parse(get(N)||"null");if(info&&!baru(info.v,APP_VER)){info=null;set(N,null)}}catch(e){info=null}
+tanda();papar();
+try{var ok=sessionStorage.getItem("aq_up");sessionStorage.removeItem("aq_up");if(ok===APP_VER){say("\u2713 Update berjaya. Anda guna "+APP_VER+".");if(!$("pg0").hidden)$("ibtn").click()}}catch(e){}
+/* sekali sehari, 4 saat selepas app siap dibuka supaya tidak mengganggu pembukaan */
+function harian(){var d=Date.now()-(+get(K)||0);if(busy||location.protocol==="file:"||navigator.onLine===false||d>=0&&d<864e5)return;ambil().then(function(){if(!busy)papar()}).catch(function(){})}
+addEventListener("load",function(){setTimeout(harian,4000)});
+tiap(".uchk",function(b){b.onclick=function(){if(busy)return;if(location.protocol==="file:"){say("Check update hanya berfungsi dalam app, bukan fail HTML.",1);return}
+busy=true;kunci(true,false);say("Sedang menyemak...");
+ambil().then(function(){busy=false;kunci(false);if(info)papar();else say("\u2713 Anda sudah guna versi terkini.")}).catch(function(){busy=false;kunci(false,!!info);say("Tidak dapat menyemak. Pastikan ada internet dan cuba lagi.",1)})}});
 /* Muat turun semua fail dahulu, sahkan, baru tukar versi. Jika gagal, versi sekarang kekal */
-go.onclick=function(){if(busy||!info)return;if(!("caches" in window)){location.reload();return}
-busy=true;chk.disabled=go.disabled=true;bar.hidden=false;var j=info,nm="ameequot-"+j.v,L=Object.keys(j.files).filter(function(f){return f!=="./"}),tot=0,got=0,simpan=[];L.forEach(function(f){tot+=j.files[f]});
-function maju(n){got+=n;var p=Math.min(99,Math.round(got/tot*100));bar.firstChild.style.width=p+"%";say("Memuat turun "+j.v+"... "+p+"%")}maju(0);
+tiap(".ugo",function(b){b.onclick=function(){if(busy||!info)return;if(!("caches" in window)){location.reload();return}
+busy=true;kunci(true,true);tiap(".ubar",function(x){x.hidden=false;x.firstChild.style.width="0"});say("Memulakan update...");var nm,j;
+ambil().then(function(x){j=x;nm="ameequot-"+j.v;var L=Object.keys(j.files).filter(function(f){return f!=="./"}),tot=0,got=0,simpan=[];L.forEach(function(f){tot+=j.files[f]});
+function maju(n){got+=n;var p=Math.min(99,Math.round(got/tot*100));tiap(".ubar",function(x){x.firstChild.style.width=p+"%"});say("Memuat turun "+j.v+"... "+p+"%")}maju(0);
 function satu(i){if(i>=L.length)return Promise.resolve();var f=L[i];
 return had(fetch(f+"?t="+Date.now(),{cache:"no-store"}),30000).then(function(r){if(!r.ok)throw 0;var h={"Content-Type":r.headers.get("Content-Type")||""};
 if(!r.body||!r.body.getReader)return r.blob().then(function(b){maju(b.size);return new Response(b,{headers:h})});
 var rd=r.body.getReader(),P=[];return (function lagi(){return had(rd.read(),30000).then(function(x){if(x.done)return new Response(new Blob(P),{headers:h});P.push(x.value);maju(x.value.length);return lagi()})})()})
 .then(function(r){if(f!=="./index.html"){simpan.push([f,r]);return}
 return r.clone().text().then(function(t){if(t.indexOf('APP_VER="'+j.v+'"')<0)throw new Error("belum");simpan.push(["./",r.clone()],[f,r])})}).then(function(){return satu(i+1)})}
-satu(0).then(function(){return caches.open(nm)}).then(function(c){return Promise.all(simpan.map(function(x){return c.put(x[0],x[1])}))})
+return satu(0).then(function(){return caches.open(nm)}).then(function(c){return Promise.all(simpan.map(function(x){return c.put(x[0],x[1])}))})})
 .then(function(){return caches.open("ameequot-meta")}).then(function(m){return m.put("./aktif",new Response(nm))})
 .then(function(){var c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage({aktif:nm});return caches.keys()})
 .then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("ameequot-")===0&&x!==nm&&x!=="ameequot-meta"}).map(function(x){return caches.delete(x)}))})
-.then(function(){bar.firstChild.style.width="100%";say("Siap. Membuka "+j.v+"...");save();try{sessionStorage.setItem("aq_pg","1");sessionStorage.setItem("aq_up",j.v)}catch(e){}setTimeout(function(){location.reload()},500)})
-.catch(function(e){busy=false;chk.disabled=go.disabled=false;bar.hidden=true;say(e&&e.message==="belum"?"Versi baru masih disebarkan oleh server. Cuba lagi dalam beberapa minit.":"Update tidak berjaya. "+APP_VER+" masih boleh diguna. Semak internet dan cuba lagi.",1)})}
+.then(function(){tiap(".ubar",function(x){x.firstChild.style.width="100%"});say("Siap. Membuka "+j.v+"...");set(N,null);save();try{if(!$("pg1").hidden)sessionStorage.setItem("aq_pg","1");sessionStorage.setItem("aq_up",j.v)}catch(e){}setTimeout(function(){location.reload()},500)})
+.catch(function(e){busy=false;kunci(false,true);tiap(".ubar",function(x){x.hidden=true});say(e&&e.message==="belum"?"Versi baru masih disebarkan oleh server. Cuba lagi dalam beberapa minit.":"Update tidak berjaya. "+APP_VER+" masih boleh diguna. Semak internet dan cuba lagi.",1)})}})
 })();
 </script>
 </body>

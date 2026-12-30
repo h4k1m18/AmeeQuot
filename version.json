@@ -1,12 +1,12 @@
 {
- "v": "v6.67",
+ "v": "v6.68",
  "info": [
-  "Butang CHECK UPDATE dan UPDATE dalam Tetapan",
-  "App tidak lagi memuat turun apa-apa sendiri semasa dibuka"
+  "Tanda merah pada ikon gear bila ada versi baru",
+  "CHECK UPDATE dalam kotak info juga"
  ],
  "files": {
-  "./": 907825,
-  "./index.html": 907825,
+  "./": 910088,
+  "./index.html": 910088,
   "./manifest.webmanifest": 1719,
   "./icon-48.png": 3694,
   "./icon-72.png": 6385,
